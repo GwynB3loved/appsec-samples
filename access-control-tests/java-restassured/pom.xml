@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Access-control checks with REST Assured and JUnit 5 against a fictional API.
+     NOT RUN HERE: REST Assured and JUnit 5 were not in the offline Maven cache used for this package,
+     so these versions were not resolved or tested. Run with: mvn -B test (needs Maven Central). -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>lab.access</groupId>
+  <artifactId>access-control-restassured</artifactId>
+  <version>0.1.0</version>
+  <packaging>jar</packaging>
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.release>21</maven.compiler.release>
+    <rest-assured.version>5.5.0</rest-assured.version>
+    <junit.version>5.11.3</junit.version>
+  </properties>
+  <dependencies>
+    <dependency>
+      <groupId>io.rest-assured</groupId><artifactId>rest-assured</artifactId>
+      <version>${rest-assured.version}</version><scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId>
+      <version>${junit.version}</version><scope>test</scope>
+    </dependency>
+  </dependencies>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId>
+        <version>3.5.2</version>
+      </plugin>
+    </plugins>
+  </build>
+</project>

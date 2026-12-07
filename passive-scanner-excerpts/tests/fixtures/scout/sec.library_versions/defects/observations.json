@@ -1,0 +1,88 @@
+{
+ "captures": [
+  {
+   "capture_hmac": "b9b91daaf1530a896b8f831df83c74ba088789a66a608d1987e003da4e3cf0a7",
+   "capture_seq": 3,
+   "fixture_assets": [
+    "https://cdn.example.test/lib/examplelib-1.2.0.min.js"
+   ],
+   "fixture_note": "examplelib 1.2.0: the inclusive atOrAbove boundary of advisory CVE-0000-0001.",
+   "markup": {
+    "html_meta": {
+     "canonical_count": 1,
+     "charset_declared": true,
+     "charset_label": "known",
+     "charset_offset": "<1024",
+     "compat_mode": "CSS1Compat",
+     "description_count": 1,
+     "description_present": true,
+     "description_sha256": null,
+     "doctype": true,
+     "generator_class": null,
+     "generator_present": false,
+     "lang_present": true,
+     "referrer": null,
+     "robots": [],
+     "robots_other": 0,
+     "title_count": 1,
+     "viewport": true
+    },
+    "scripts": [
+     {
+      "crossorigin": true,
+      "integrity": true,
+      "library": "examplelib",
+      "origin_class": "third",
+      "version": "1.2.0"
+     }
+    ],
+    "styles": [],
+    "test_ids": []
+   },
+   "page_id": "p-c0a000000003"
+  },
+  {
+   "capture_hmac": "f8f5e3cf9f0d2936a4c9091de0a0f0d97a0db4aa11da35feb520562a86a10c96",
+   "capture_seq": 4,
+   "fixture_assets": [
+    "https://example.test/js/examplelib-1.9.js"
+   ],
+   "fixture_note": "examplelib 1.9: inside [1.2.0, 1.10.0); 1.9 < 1.10 numerically.",
+   "markup": {
+    "html_meta": {
+     "canonical_count": 1,
+     "charset_declared": true,
+     "charset_label": "known",
+     "charset_offset": "<1024",
+     "compat_mode": "CSS1Compat",
+     "description_count": 1,
+     "description_present": true,
+     "description_sha256": null,
+     "doctype": true,
+     "generator_class": null,
+     "generator_present": false,
+     "lang_present": true,
+     "referrer": null,
+     "robots": [],
+     "robots_other": 0,
+     "title_count": 1,
+     "viewport": true
+    },
+    "scripts": [
+     {
+      "crossorigin": false,
+      "integrity": false,
+      "library": "examplelib",
+      "origin_class": "same",
+      "version": "1.9"
+     }
+    ],
+    "styles": [],
+    "test_ids": []
+   },
+   "page_id": "p-c0a000000004"
+  }
+ ],
+ "note": "Synthetic markup codes; site library_feed is tests/fixtures/scout/sec.library_versions/feed-examplelib.json, pinned and mapped (examplelib on NAME_MAP and the allowlist copy) by the test with unittest.mock; examplelib is fictional and not on the real allowlist.",
+ "schema": "fixture/components-v1"
+}

@@ -1,0 +1,8 @@
+{
+  "id": "M1-quote",
+  "label": "E1-quote",
+  "file": "scala_literal/scala_emitter.py",
+  "old": "            parts.append('\\\\\"')",
+  "new": "            parts.append(char)",
+  "feature_removed": "the backslash before a quote"
+}

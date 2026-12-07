@@ -1,0 +1,707 @@
+{
+ "schema": "demo.scala-literal-cases/v1",
+ "note": "Fictional strings for the Scala string literal writer. text is the input; codepoints is the same input as Unicode code points; literal is the exact expected output; error is the exact ValueError message expected instead. Rows of class type give a non-string value.",
+ "rows": [
+  {
+   "id": "q01",
+   "class": "quote",
+   "text": "say \"hello\"",
+   "codepoints": [
+    115,
+    97,
+    121,
+    32,
+    34,
+    104,
+    101,
+    108,
+    108,
+    111,
+    34
+   ],
+   "literal": "\"say \\\"hello\\\"\""
+  },
+  {
+   "id": "q02",
+   "class": "quote",
+   "text": "\"",
+   "codepoints": [
+    34
+   ],
+   "literal": "\"\\\"\""
+  },
+  {
+   "id": "q03",
+   "class": "quote",
+   "text": "a\"b",
+   "codepoints": [
+    97,
+    34,
+    98
+   ],
+   "literal": "\"a\\\"b\""
+  },
+  {
+   "id": "b01",
+   "class": "backslash",
+   "text": "C:\\temp\\new",
+   "codepoints": [
+    67,
+    58,
+    92,
+    116,
+    101,
+    109,
+    112,
+    92,
+    110,
+    101,
+    119
+   ],
+   "literal": "\"C:\\\\temp\\\\new\""
+  },
+  {
+   "id": "b02",
+   "class": "backslash",
+   "text": "ends with \\",
+   "codepoints": [
+    101,
+    110,
+    100,
+    115,
+    32,
+    119,
+    105,
+    116,
+    104,
+    32,
+    92
+   ],
+   "literal": "\"ends with \\\\\""
+  },
+  {
+   "id": "b03",
+   "class": "backslash",
+   "text": "\\u0022",
+   "codepoints": [
+    92,
+    117,
+    48,
+    48,
+    50,
+    50
+   ],
+   "literal": "\"\\\\u0022\""
+  },
+  {
+   "id": "b04",
+   "class": "backslash",
+   "text": "\\\\u0041",
+   "codepoints": [
+    92,
+    92,
+    117,
+    48,
+    48,
+    52,
+    49
+   ],
+   "literal": "\"\\\\\\\\u0041\""
+  },
+  {
+   "id": "b05",
+   "class": "backslash",
+   "text": "\\uuuu0041",
+   "codepoints": [
+    92,
+    117,
+    117,
+    117,
+    117,
+    48,
+    48,
+    52,
+    49
+   ],
+   "literal": "\"\\\\uuuu0041\""
+  },
+  {
+   "id": "b06",
+   "class": "backslash",
+   "text": "\\\"",
+   "codepoints": [
+    92,
+    34
+   ],
+   "literal": "\"\\\\\\\"\""
+  },
+  {
+   "id": "d01",
+   "class": "dollar",
+   "text": "$",
+   "codepoints": [
+    36
+   ],
+   "literal": "\"\\u0024\""
+  },
+  {
+   "id": "d02",
+   "class": "dollar",
+   "text": "price $amount and ${total}",
+   "codepoints": [
+    112,
+    114,
+    105,
+    99,
+    101,
+    32,
+    36,
+    97,
+    109,
+    111,
+    117,
+    110,
+    116,
+    32,
+    97,
+    110,
+    100,
+    32,
+    36,
+    123,
+    116,
+    111,
+    116,
+    97,
+    108,
+    125
+   ],
+   "literal": "\"price \\u0024amount and \\u0024{total}\""
+  },
+  {
+   "id": "d03",
+   "class": "dollar",
+   "text": "$$",
+   "codepoints": [
+    36,
+    36
+   ],
+   "literal": "\"\\u0024\\u0024\""
+  },
+  {
+   "id": "d04",
+   "class": "dollar",
+   "text": "\\$x",
+   "codepoints": [
+    92,
+    36,
+    120
+   ],
+   "literal": "\"\\\\\\u0024x\""
+  },
+  {
+   "id": "n01",
+   "class": "newline",
+   "text": "line one\nline two",
+   "codepoints": [
+    108,
+    105,
+    110,
+    101,
+    32,
+    111,
+    110,
+    101,
+    10,
+    108,
+    105,
+    110,
+    101,
+    32,
+    116,
+    119,
+    111
+   ],
+   "literal": "\"line one\\nline two\""
+  },
+  {
+   "id": "n02",
+   "class": "newline",
+   "text": "\n",
+   "codepoints": [
+    10
+   ],
+   "literal": "\"\\n\""
+  },
+  {
+   "id": "n03",
+   "class": "newline",
+   "text": "a\r\nb",
+   "codepoints": [
+    97,
+    13,
+    10,
+    98
+   ],
+   "literal": "\"a\\r\\nb\""
+  },
+  {
+   "id": "n04",
+   "class": "newline",
+   "text": "a\tb",
+   "codepoints": [
+    97,
+    9,
+    98
+   ],
+   "literal": "\"a\\tb\""
+  },
+  {
+   "id": "n05",
+   "class": "newline",
+   "text": "\b\f",
+   "codepoints": [
+    8,
+    12
+   ],
+   "literal": "\"\\b\\f\""
+  },
+  {
+   "id": "t01",
+   "class": "triple-quote",
+   "text": "\"\"\"",
+   "codepoints": [
+    34,
+    34,
+    34
+   ],
+   "literal": "\"\\\"\\\"\\\"\""
+  },
+  {
+   "id": "t02",
+   "class": "triple-quote",
+   "text": "x = \"\"\"raw\"\"\"",
+   "codepoints": [
+    120,
+    32,
+    61,
+    32,
+    34,
+    34,
+    34,
+    114,
+    97,
+    119,
+    34,
+    34,
+    34
+   ],
+   "literal": "\"x = \\\"\\\"\\\"raw\\\"\\\"\\\"\""
+  },
+  {
+   "id": "t03",
+   "class": "triple-quote",
+   "text": "\"\"\"\"\"\"",
+   "codepoints": [
+    34,
+    34,
+    34,
+    34,
+    34,
+    34
+   ],
+   "literal": "\"\\\"\\\"\\\"\\\"\\\"\\\"\""
+  },
+  {
+   "id": "t04",
+   "class": "triple-quote",
+   "text": "\"\"",
+   "codepoints": [
+    34,
+    34
+   ],
+   "literal": "\"\\\"\\\"\""
+  },
+  {
+   "id": "c01",
+   "class": "comment-marker",
+   "text": "*/",
+   "codepoints": [
+    42,
+    47
+   ],
+   "literal": "\"\\u002a/\""
+  },
+  {
+   "id": "c02",
+   "class": "comment-marker",
+   "text": "/* note */",
+   "codepoints": [
+    47,
+    42,
+    32,
+    110,
+    111,
+    116,
+    101,
+    32,
+    42,
+    47
+   ],
+   "literal": "\"/\\u002a note \\u002a/\""
+  },
+  {
+   "id": "c03",
+   "class": "comment-marker",
+   "text": "/** doc */",
+   "codepoints": [
+    47,
+    42,
+    42,
+    32,
+    100,
+    111,
+    99,
+    32,
+    42,
+    47
+   ],
+   "literal": "\"/\\u002a\\u002a doc \\u002a/\""
+  },
+  {
+   "id": "c04",
+   "class": "comment-marker",
+   "text": "a*b",
+   "codepoints": [
+    97,
+    42,
+    98
+   ],
+   "literal": "\"a\\u002ab\""
+  },
+  {
+   "id": "x01",
+   "class": "control-reject",
+   "text": "\u0000",
+   "codepoints": [
+    0
+   ],
+   "error": "scala_control_character"
+  },
+  {
+   "id": "x02",
+   "class": "control-reject",
+   "text": "\u001b[0m",
+   "codepoints": [
+    27,
+    91,
+    48,
+    109
+   ],
+   "error": "scala_control_character"
+  },
+  {
+   "id": "x03",
+   "class": "control-reject",
+   "text": "\u007f",
+   "codepoints": [
+    127
+   ],
+   "error": "scala_control_character"
+  },
+  {
+   "id": "x04",
+   "class": "control-reject",
+   "text": "\u0085",
+   "codepoints": [
+    133
+   ],
+   "error": "scala_control_character"
+  },
+  {
+   "id": "x05",
+   "class": "control-reject",
+   "text": "a\u000bb",
+   "codepoints": [
+    97,
+    11,
+    98
+   ],
+   "error": "scala_control_character"
+  },
+  {
+   "id": "x06",
+   "class": "control-reject",
+   "text": "ok\n\u0000",
+   "codepoints": [
+    111,
+    107,
+    10,
+    0
+   ],
+   "error": "scala_control_character"
+  },
+  {
+   "id": "u01",
+   "class": "non-ascii",
+   "text": "caf\u00e9",
+   "codepoints": [
+    99,
+    97,
+    102,
+    233
+   ],
+   "literal": "\"caf\\u00e9\""
+  },
+  {
+   "id": "u02",
+   "class": "non-ascii",
+   "text": "na\u00efve r\u00e9sum\u00e9",
+   "codepoints": [
+    110,
+    97,
+    239,
+    118,
+    101,
+    32,
+    114,
+    233,
+    115,
+    117,
+    109,
+    233
+   ],
+   "literal": "\"na\\u00efve r\\u00e9sum\\u00e9\""
+  },
+  {
+   "id": "u03",
+   "class": "non-ascii",
+   "text": "\u2028",
+   "codepoints": [
+    8232
+   ],
+   "literal": "\"\\u2028\""
+  },
+  {
+   "id": "u04",
+   "class": "non-ascii",
+   "text": "\u00a0",
+   "codepoints": [
+    160
+   ],
+   "literal": "\"\\u00a0\""
+  },
+  {
+   "id": "u05",
+   "class": "non-ascii",
+   "text": "\u00ff\u0100",
+   "codepoints": [
+    255,
+    256
+   ],
+   "literal": "\"\\u00ff\\u0100\""
+  },
+  {
+   "id": "s01",
+   "class": "supplementary",
+   "text": "\ud83d\ude00",
+   "codepoints": [
+    128512
+   ],
+   "literal": "\"\\ud83d\\ude00\""
+  },
+  {
+   "id": "s02",
+   "class": "supplementary",
+   "text": "\ud834\udd1e",
+   "codepoints": [
+    119070
+   ],
+   "literal": "\"\\ud834\\udd1e\""
+  },
+  {
+   "id": "s03",
+   "class": "supplementary",
+   "text": "a\ud800\udc00z",
+   "codepoints": [
+    97,
+    65536,
+    122
+   ],
+   "literal": "\"a\\ud800\\udc00z\""
+  },
+  {
+   "id": "l01",
+   "class": "lone-surrogate",
+   "text": "\ud800",
+   "codepoints": [
+    55296
+   ],
+   "error": "scala_lone_surrogate"
+  },
+  {
+   "id": "l02",
+   "class": "lone-surrogate",
+   "text": "a\udfffb",
+   "codepoints": [
+    97,
+    57343,
+    98
+   ],
+   "error": "scala_lone_surrogate"
+  },
+  {
+   "id": "p01",
+   "class": "plain-form",
+   "text": "",
+   "codepoints": [],
+   "literal": "\"\""
+  },
+  {
+   "id": "p02",
+   "class": "plain-form",
+   "text": "plain words 123",
+   "codepoints": [
+    112,
+    108,
+    97,
+    105,
+    110,
+    32,
+    119,
+    111,
+    114,
+    100,
+    115,
+    32,
+    49,
+    50,
+    51
+   ],
+   "literal": "\"plain words 123\""
+  },
+  {
+   "id": "p03",
+   "class": "plain-form",
+   "text": "// line comment",
+   "codepoints": [
+    47,
+    47,
+    32,
+    108,
+    105,
+    110,
+    101,
+    32,
+    99,
+    111,
+    109,
+    109,
+    101,
+    110,
+    116
+   ],
+   "literal": "\"// line comment\""
+  },
+  {
+   "id": "p04",
+   "class": "plain-form",
+   "text": "https://site-1.example.test/a//b",
+   "codepoints": [
+    104,
+    116,
+    116,
+    112,
+    115,
+    58,
+    47,
+    47,
+    115,
+    105,
+    116,
+    101,
+    45,
+    49,
+    46,
+    101,
+    120,
+    97,
+    109,
+    112,
+    108,
+    101,
+    46,
+    116,
+    101,
+    115,
+    116,
+    47,
+    97,
+    47,
+    47,
+    98
+   ],
+   "literal": "\"https://site-1.example.test/a//b\""
+  },
+  {
+   "id": "p05",
+   "class": "plain-form",
+   "text": "s\"x\"",
+   "codepoints": [
+    115,
+    34,
+    120,
+    34
+   ],
+   "literal": "\"s\\\"x\\\"\""
+  },
+  {
+   "id": "p06",
+   "class": "plain-form",
+   "text": "\"\\$*/\n",
+   "codepoints": [
+    34,
+    92,
+    36,
+    42,
+    47,
+    10
+   ],
+   "literal": "\"\\\"\\\\\\u0024\\u002a/\\n\""
+  },
+  {
+   "id": "y01",
+   "class": "type",
+   "value": null,
+   "error": "scala_literal_type"
+  },
+  {
+   "id": "y02",
+   "class": "type",
+   "value": 5,
+   "error": "scala_literal_type"
+  },
+  {
+   "id": "y03",
+   "class": "type",
+   "value": [
+    "a"
+   ],
+   "error": "scala_literal_type"
+  },
+  {
+   "id": "y04",
+   "class": "type",
+   "value": true,
+   "error": "scala_literal_type"
+  },
+  {
+   "id": "y05",
+   "class": "type",
+   "value": {
+    "text": "a"
+   },
+   "error": "scala_literal_type"
+  }
+ ]
+}

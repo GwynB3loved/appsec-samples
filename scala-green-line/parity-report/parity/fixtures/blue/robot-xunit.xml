@@ -1,0 +1,6 @@
+<!-- Fictional bare-suite shape. -->
+<testsuite name="demo-a acceptance">
+  <testcase classname="demo.robot" name="opens"/>
+  <testcase classname="demo.robot" name="rejects"><failure/></testcase>
+  <testcase classname="demo.robot" name="paused"><skipped/></testcase>
+</testsuite>

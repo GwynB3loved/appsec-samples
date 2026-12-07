@@ -1,0 +1,8 @@
+{
+  "id": "M7-control-reject",
+  "label": "E7-control-reject",
+  "file": "scala_literal/scala_emitter.py",
+  "old": "    if any((ord(char) < 0x20 and char not in \"\\b\\t\\n\\f\\r\")\n           or 0x7f <= ord(char) <= 0x9f for char in value):\n        raise ValueError(\"scala_control_character\")\n",
+  "new": "",
+  "feature_removed": "the control character check"
+}

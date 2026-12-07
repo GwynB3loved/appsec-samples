@@ -1,0 +1,8 @@
+{
+  "id": "M5-triple-quote",
+  "label": "E5-triple-quote",
+  "file": "scala_literal/scala_emitter.py",
+  "old": "            parts.append('\\\\\"')",
+  "new": "            parts.append(char if index > 0 and value[index - 1] == char else '\\\\\"')",
+  "feature_removed": "the backslash before the second and later quotes in a run"
+}

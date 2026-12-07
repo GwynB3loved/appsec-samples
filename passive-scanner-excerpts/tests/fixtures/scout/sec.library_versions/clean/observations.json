@@ -1,0 +1,71 @@
+{
+ "captures": [
+  {
+   "capture_hmac": "75f0bf6e08bd5f59c1b49f8621c30dca6e29fbd56255a17f5cfb2f0d0d446c77",
+   "capture_seq": 5,
+   "fixture_assets": [
+    "https://cdn.example.test/lib/examplelib-1.10.0.min.js",
+    "https://example.test/js/examplelib.js?ver=2.0.0",
+    "https://example.test/js/examplelib-fork-1.4.0.js",
+    "https://example.test/js/jquery.min.js"
+   ],
+   "fixture_note": "examplelib 1.10.0 (the exclusive below bound) and 2.0.0 (above the 2.0.0-beta.1 bound); an unknown file; jquery with no version.",
+   "markup": {
+    "html_meta": {
+     "canonical_count": 1,
+     "charset_declared": true,
+     "charset_label": "known",
+     "charset_offset": "<1024",
+     "compat_mode": "CSS1Compat",
+     "description_count": 1,
+     "description_present": true,
+     "description_sha256": null,
+     "doctype": true,
+     "generator_class": null,
+     "generator_present": false,
+     "lang_present": true,
+     "referrer": null,
+     "robots": [],
+     "robots_other": 0,
+     "title_count": 1,
+     "viewport": true
+    },
+    "scripts": [
+     {
+      "crossorigin": true,
+      "integrity": true,
+      "library": "examplelib",
+      "origin_class": "third",
+      "version": "1.10.0"
+     },
+     {
+      "crossorigin": false,
+      "integrity": false,
+      "library": "examplelib",
+      "origin_class": "same",
+      "version": "2.0.0"
+     },
+     {
+      "crossorigin": false,
+      "integrity": false,
+      "library": "unknown",
+      "origin_class": "same",
+      "version": null
+     },
+     {
+      "crossorigin": false,
+      "integrity": false,
+      "library": "jquery",
+      "origin_class": "same",
+      "version": null
+     }
+    ],
+    "styles": [],
+    "test_ids": []
+   },
+   "page_id": "p-c0a000000005"
+  }
+ ],
+ "note": "Synthetic markup codes; site library_feed is tests/fixtures/scout/sec.library_versions/feed-examplelib.json, pinned and mapped (examplelib on NAME_MAP and the allowlist copy) by the test with unittest.mock; examplelib is fictional and not on the real allowlist.",
+ "schema": "fixture/components-v1"
+}

@@ -1,0 +1,14 @@
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Python virtual environments
+.venv/
+
+# Maven build output
+target/
+
+# Local run output and scratch copies
+OUT/
+tmp/

@@ -1,0 +1,95 @@
+{
+  "schema": "scala.kill-matrix/v1",
+  "mutants": [
+    {
+      "mutant_id": "MX-1",
+      "seen_by": "both"
+    },
+    {
+      "mutant_id": "MX-2",
+      "seen_by": "both"
+    },
+    {
+      "mutant_id": "MX-3",
+      "seen_by": "green"
+    },
+    {
+      "mutant_id": "MX-4",
+      "seen_by": "both"
+    }
+  ],
+  "rows": [
+    {
+      "mutant_id": "MX-3",
+      "mutant_digest": "sha256:3333333333333333",
+      "tree": "sha256:9999999999999999",
+      "image": "sha256:2222222222222222",
+      "color": "green",
+      "test_id": "demo.OpenSpec::opens|page",
+      "verdict": "killed"
+    },
+    {
+      "mutant_id": "MX-2",
+      "mutant_digest": "sha256:2222222222222222",
+      "tree": "sha256:1111111111111111",
+      "image": "sha256:2222222222222222",
+      "color": "blue",
+      "test_id": "demo.blue::opens|page",
+      "verdict": "killed"
+    },
+    {
+      "mutant_id": "MX-1",
+      "mutant_digest": "sha256:1111111111111111",
+      "tree": "sha256:1111111111111111",
+      "image": "sha256:2222222222222222",
+      "color": "green",
+      "test_id": "demo.OpenSpec::opens|page",
+      "verdict": "killed"
+    },
+    {
+      "mutant_id": "MX-1",
+      "mutant_digest": "sha256:1111111111111111",
+      "tree": "sha256:1111111111111111",
+      "image": "sha256:2222222222222222",
+      "color": "blue",
+      "test_id": "demo.blue::opens|page",
+      "verdict": "killed"
+    },
+    {
+      "mutant_id": "MX-2",
+      "mutant_digest": "sha256:2222222222222222",
+      "tree": "sha256:1111111111111111",
+      "image": "sha256:2222222222222222",
+      "color": "green",
+      "test_id": "demo.OpenSpec::opens|page",
+      "verdict": "survived"
+    },
+    {
+      "mutant_id": "MX-4",
+      "mutant_digest": "sha256:4444444444444444",
+      "tree": "sha256:1111111111111111",
+      "image": "sha256:2222222222222222",
+      "color": "blue",
+      "test_id": "demo.blue::opens|page",
+      "verdict": "void"
+    },
+    {
+      "mutant_id": "MX-4",
+      "mutant_digest": "sha256:4444444444444444",
+      "tree": "sha256:1111111111111111",
+      "image": "sha256:2222222222222222",
+      "color": "green",
+      "test_id": "demo.OpenSpec::opens|page",
+      "verdict": "void"
+    },
+    {
+      "mutant_id": "MX-1",
+      "mutant_digest": "sha256:1111111111111111",
+      "tree": "sha256:1111111111111111",
+      "image": "sha256:2222222222222222",
+      "color": "blue",
+      "test_id": "demo.robot::opens",
+      "verdict": "killed"
+    }
+  ]
+}

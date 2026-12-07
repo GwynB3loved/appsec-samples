@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fictional ScalaTest per-suite shape. MODELLED, not measured. -->
+<testsuite name="demo.OpenSpec" hostname="example.test" tests="6">
+  <properties><property name="fictional" value="true"/></properties>
+  <testcase classname="demo.OpenSpec" name="opens|page"/>
+  <testcase classname="demo.OpenSpec" name="rejects"><failure/></testcase>
+  <testcase classname="demo.OpenSpec" name="errors"><error/></testcase>
+  <testcase classname="demo.OpenSpec" name="paused"><skipped/></testcase>
+  <testcase classname="demo.OpenSpec" name="characterizes"/>
+  <testcase classname="demo.OpenSpec" name="casesensitive"/>
+  <system-out><![CDATA[]]></system-out><system-err/>
+</testsuite>

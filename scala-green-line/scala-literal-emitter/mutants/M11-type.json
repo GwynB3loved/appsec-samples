@@ -1,0 +1,8 @@
+{
+  "id": "M11-type",
+  "label": "E11-type",
+  "file": "scala_literal/scala_emitter.py",
+  "old": "    if type(value) is not str:\n        raise ValueError(\"scala_literal_type\")\n",
+  "new": "",
+  "feature_removed": "the exact string type check"
+}

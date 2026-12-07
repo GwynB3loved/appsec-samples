@@ -1,0 +1,1 @@
+Fictional non-XML file: a folder input must ignore this file.

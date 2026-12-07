@@ -1,0 +1,8 @@
+{
+  "schema": "scala.parity-run/v1",
+  "project": "demo-a",
+  "tree": "sha256:1111111111111111",
+  "image": "sha256:2222222222222222",
+  "blue_runner_image": "sha256:3333333333333333",
+  "green_runner_image": "sha256:4444444444444444"
+}

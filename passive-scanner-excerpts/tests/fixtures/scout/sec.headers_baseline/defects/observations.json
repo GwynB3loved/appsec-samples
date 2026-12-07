@@ -1,0 +1,954 @@
+{
+  "captures": [
+    {
+      "capture_hmac": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "capture_seq": 1041,
+      "observations": {
+        "cookie_codes": [],
+        "header_codes": {
+          "access-control-allow-credentials": {
+            "value": false
+          },
+          "access-control-allow-origin": {
+            "value": "star"
+          },
+          "content-security-policy": {
+            "policies": [
+              {
+                "script-src": {
+                  "hash_present": false,
+                  "host_source_count": 1,
+                  "keywords": [
+                    "'unsafe-inline'",
+                    "'unsafe-eval'"
+                  ],
+                  "nonce_present": false,
+                  "schemes": [
+                    "http:",
+                    "https:"
+                  ],
+                  "wildcard": true
+                }
+              }
+            ],
+            "unknown_directives": 1
+          },
+          "content-security-policy-report-only": {
+            "policies": [
+              {
+                "default-src": {
+                  "hash_present": false,
+                  "host_source_count": 0,
+                  "keywords": [
+                    "'self'"
+                  ],
+                  "nonce_present": false,
+                  "schemes": [],
+                  "wildcard": false
+                }
+              }
+            ],
+            "unknown_directives": 0
+          },
+          "cross-origin-opener-policy": {
+            "value": "unsafe-none"
+          },
+          "cross-origin-resource-policy": {
+            "value": "cross-origin"
+          },
+          "permissions-policy": {
+            "features": [
+              "geolocation"
+            ],
+            "unknown_count": 1
+          },
+          "referrer-policy": {
+            "value": "unsafe-url"
+          },
+          "server": {
+            "product_token_count": 2,
+            "version_present": true
+          },
+          "strict-transport-security": {
+            "include_subdomains": false,
+            "max_age": 300,
+            "preload": false
+          },
+          "x-content-type-options": {
+            "nosniff": false
+          },
+          "x-frame-options": {
+            "value": "allow-from"
+          },
+          "x-powered-by": {
+            "product_token_count": 1,
+            "version_present": true
+          }
+        }
+      },
+      "page": {
+        "analysis": {
+          "elements": [],
+          "forms": [],
+          "limits": {
+            "elements_truncated": false,
+            "join_mismatch": 0
+          },
+          "schema": "page-analysis/v1"
+        },
+        "final_url": "https://shop.example.test/",
+        "route_template": "/",
+        "url": "https://shop.example.test/"
+      },
+      "page_id": "p-000000000411"
+    },
+    {
+      "capture_hmac": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "capture_seq": 1042,
+      "observations": {
+        "cookie_codes": [
+          {
+            "domain_attr": "absent",
+            "httponly": true,
+            "lifetime_s": null,
+            "name": "e97d4d7534086fc55c0efa50d7f3de2ea41471fec33912eef0da775976235e6d",
+            "name_class": "session_like",
+            "path_is_root": true,
+            "prefix": "__Host-",
+            "samesite": "lax",
+            "secure": true
+          },
+          {
+            "domain_attr": "absent",
+            "httponly": false,
+            "lifetime_s": 31536000,
+            "name": "ba1ed97810ade93f57de660121beaa8154d888615369352776e009d4dcf0789a",
+            "name_class": "consent_like",
+            "path_is_root": true,
+            "prefix": "none",
+            "samesite": "lax",
+            "secure": true
+          }
+        ],
+        "header_codes": {
+          "access-control-allow-credentials": {
+            "value": true
+          },
+          "access-control-allow-origin": {
+            "value": "star"
+          },
+          "content-security-policy": {
+            "policies": [
+              {
+                "base-uri": {
+                  "hash_present": false,
+                  "host_source_count": 0,
+                  "keywords": [
+                    "'self'"
+                  ],
+                  "nonce_present": false,
+                  "schemes": [],
+                  "wildcard": false
+                },
+                "default-src": {
+                  "hash_present": false,
+                  "host_source_count": 0,
+                  "keywords": [
+                    "'self'"
+                  ],
+                  "nonce_present": false,
+                  "schemes": [],
+                  "wildcard": false
+                },
+                "frame-ancestors": {
+                  "hash_present": false,
+                  "host_source_count": 0,
+                  "keywords": [
+                    "'none'"
+                  ],
+                  "nonce_present": false,
+                  "schemes": [],
+                  "wildcard": false
+                },
+                "img-src": {
+                  "hash_present": false,
+                  "host_source_count": 0,
+                  "keywords": [
+                    "'self'"
+                  ],
+                  "nonce_present": false,
+                  "schemes": [
+                    "data:"
+                  ],
+                  "wildcard": false
+                },
+                "object-src": {
+                  "hash_present": false,
+                  "host_source_count": 0,
+                  "keywords": [
+                    "'none'"
+                  ],
+                  "nonce_present": false,
+                  "schemes": [],
+                  "wildcard": false
+                },
+                "script-src": {
+                  "hash_present": false,
+                  "host_source_count": 0,
+                  "keywords": [
+                    "'self'",
+                    "'strict-dynamic'"
+                  ],
+                  "nonce_present": true,
+                  "schemes": [],
+                  "wildcard": false
+                },
+                "style-src": {
+                  "hash_present": true,
+                  "host_source_count": 0,
+                  "keywords": [
+                    "'self'"
+                  ],
+                  "nonce_present": false,
+                  "schemes": [],
+                  "wildcard": false
+                }
+              }
+            ],
+            "unknown_directives": 0
+          },
+          "cross-origin-opener-policy": {
+            "value": "same-origin"
+          },
+          "cross-origin-resource-policy": {
+            "value": "same-origin"
+          },
+          "permissions-policy": {
+            "features": [
+              "camera",
+              "geolocation"
+            ],
+            "unknown_count": 0
+          },
+          "referrer-policy": {
+            "value": "strict-origin-when-cross-origin"
+          },
+          "server": {
+            "product_token_count": 1,
+            "version_present": false
+          },
+          "strict-transport-security": {
+            "include_subdomains": true,
+            "max_age": 63072000,
+            "preload": true
+          },
+          "x-content-type-options": {
+            "nosniff": true
+          },
+          "x-frame-options": {
+            "value": "deny"
+          }
+        }
+      },
+      "page": {
+        "analysis": {
+          "elements": [
+            {
+              "form": 0,
+              "input_type": "password",
+              "path": "html/body/form[1]/input[2]",
+              "tag": "input"
+            }
+          ],
+          "forms": [
+            {
+              "action": "/account/login",
+              "action_attr": true,
+              "index": 0,
+              "method": "post"
+            }
+          ],
+          "limits": {
+            "elements_truncated": false,
+            "join_mismatch": 0
+          },
+          "schema": "page-analysis/v1"
+        },
+        "final_url": "https://shop.example.test/",
+        "route_template": "/",
+        "url": "https://shop.example.test/"
+      },
+      "page_id": "p-000000000412"
+    },
+    {
+      "capture_hmac": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "capture_seq": 1043,
+      "observations": {
+        "cookie_codes": [
+          {
+            "domain_attr": "absent",
+            "httponly": true,
+            "lifetime_s": null,
+            "name": "e97d4d7534086fc55c0efa50d7f3de2ea41471fec33912eef0da775976235e6d",
+            "name_class": "session_like",
+            "path_is_root": true,
+            "prefix": "__Host-",
+            "samesite": "lax",
+            "secure": true
+          },
+          {
+            "domain_attr": "absent",
+            "httponly": false,
+            "lifetime_s": 31536000,
+            "name": "ba1ed97810ade93f57de660121beaa8154d888615369352776e009d4dcf0789a",
+            "name_class": "consent_like",
+            "path_is_root": true,
+            "prefix": "none",
+            "samesite": "lax",
+            "secure": true
+          }
+        ],
+        "header_codes": {
+          "access-control-allow-credentials": {
+            "value": true
+          },
+          "access-control-allow-origin": {
+            "value": "listed"
+          },
+          "content-security-policy": {
+            "policies": [
+              {
+                "default-src": {
+                  "hash_present": false,
+                  "host_source_count": 0,
+                  "keywords": [
+                    "'self'"
+                  ],
+                  "nonce_present": false,
+                  "schemes": [],
+                  "wildcard": false
+                },
+                "frame-ancestors": {
+                  "hash_present": false,
+                  "host_source_count": 0,
+                  "keywords": [],
+                  "nonce_present": false,
+                  "schemes": [],
+                  "wildcard": true
+                }
+              }
+            ],
+            "unknown_directives": 0
+          },
+          "cross-origin-opener-policy": {
+            "value": "same-origin"
+          },
+          "cross-origin-resource-policy": {
+            "value": "same-origin"
+          },
+          "permissions-policy": {
+            "features": [
+              "camera",
+              "geolocation"
+            ],
+            "unknown_count": 0
+          },
+          "referrer-policy": {
+            "value": "strict-origin-when-cross-origin"
+          },
+          "server": {
+            "product_token_count": 1,
+            "version_present": false
+          },
+          "strict-transport-security": {
+            "include_subdomains": true,
+            "max_age": 63072000,
+            "preload": true
+          },
+          "x-content-type-options": {
+            "nosniff": true
+          },
+          "x-frame-options": {
+            "value": "deny"
+          }
+        }
+      },
+      "page": {
+        "analysis": {
+          "elements": [
+            {
+              "form": 0,
+              "input_type": "password",
+              "path": "html/body/form[1]/input[2]",
+              "tag": "input"
+            }
+          ],
+          "forms": [
+            {
+              "action": "/account/login",
+              "action_attr": true,
+              "index": 0,
+              "method": "post"
+            }
+          ],
+          "limits": {
+            "elements_truncated": false,
+            "join_mismatch": 0
+          },
+          "schema": "page-analysis/v1"
+        },
+        "final_url": "https://shop.example.test/",
+        "route_template": "/",
+        "url": "https://shop.example.test/"
+      },
+      "page_id": "p-000000000413"
+    },
+    {
+      "capture_hmac": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "capture_seq": 1044,
+      "observations": {
+        "cookie_codes": [
+          {
+            "domain_attr": "absent",
+            "httponly": true,
+            "lifetime_s": null,
+            "name": "e97d4d7534086fc55c0efa50d7f3de2ea41471fec33912eef0da775976235e6d",
+            "name_class": "session_like",
+            "path_is_root": true,
+            "prefix": "__Host-",
+            "samesite": "lax",
+            "secure": true
+          },
+          {
+            "domain_attr": "absent",
+            "httponly": false,
+            "lifetime_s": 31536000,
+            "name": "ba1ed97810ade93f57de660121beaa8154d888615369352776e009d4dcf0789a",
+            "name_class": "consent_like",
+            "path_is_root": true,
+            "prefix": "none",
+            "samesite": "lax",
+            "secure": true
+          }
+        ],
+        "header_codes": {
+          "access-control-allow-credentials": {
+            "value": true
+          },
+          "access-control-allow-origin": {
+            "value": "null"
+          },
+          "content-security-policy": {
+            "policies": [
+              {
+                "base-uri": {
+                  "hash_present": false,
+                  "host_source_count": 0,
+                  "keywords": [
+                    "'self'"
+                  ],
+                  "nonce_present": false,
+                  "schemes": [],
+                  "wildcard": false
+                },
+                "default-src": {
+                  "hash_present": false,
+                  "host_source_count": 0,
+                  "keywords": [
+                    "'self'"
+                  ],
+                  "nonce_present": false,
+                  "schemes": [],
+                  "wildcard": false
+                },
+                "frame-ancestors": {
+                  "hash_present": false,
+                  "host_source_count": 0,
+                  "keywords": [
+                    "'none'"
+                  ],
+                  "nonce_present": false,
+                  "schemes": [],
+                  "wildcard": false
+                },
+                "img-src": {
+                  "hash_present": false,
+                  "host_source_count": 0,
+                  "keywords": [
+                    "'self'"
+                  ],
+                  "nonce_present": false,
+                  "schemes": [
+                    "data:"
+                  ],
+                  "wildcard": false
+                },
+                "object-src": {
+                  "hash_present": false,
+                  "host_source_count": 0,
+                  "keywords": [
+                    "'none'"
+                  ],
+                  "nonce_present": false,
+                  "schemes": [],
+                  "wildcard": false
+                },
+                "script-src": {
+                  "hash_present": false,
+                  "host_source_count": 0,
+                  "keywords": [
+                    "'self'",
+                    "'strict-dynamic'"
+                  ],
+                  "nonce_present": true,
+                  "schemes": [],
+                  "wildcard": false
+                },
+                "style-src": {
+                  "hash_present": true,
+                  "host_source_count": 0,
+                  "keywords": [
+                    "'self'"
+                  ],
+                  "nonce_present": false,
+                  "schemes": [],
+                  "wildcard": false
+                }
+              }
+            ],
+            "unknown_directives": 0
+          },
+          "cross-origin-opener-policy": {
+            "value": "same-origin"
+          },
+          "cross-origin-resource-policy": {
+            "value": "same-origin"
+          },
+          "permissions-policy": {
+            "features": [
+              "camera",
+              "geolocation"
+            ],
+            "unknown_count": 0
+          },
+          "referrer-policy": {
+            "value": "strict-origin-when-cross-origin"
+          },
+          "server": {
+            "product_token_count": 1,
+            "version_present": false
+          },
+          "strict-transport-security": {
+            "include_subdomains": true,
+            "max_age": 63072000,
+            "preload": true
+          },
+          "x-content-type-options": {
+            "nosniff": true
+          },
+          "x-frame-options": {
+            "value": "deny"
+          }
+        }
+      },
+      "page": {
+        "analysis": {
+          "elements": [
+            {
+              "form": 0,
+              "input_type": "password",
+              "path": "html/body/form[1]/input[2]",
+              "tag": "input"
+            }
+          ],
+          "forms": [
+            {
+              "action": "/account/login",
+              "action_attr": true,
+              "index": 0,
+              "method": "post"
+            }
+          ],
+          "limits": {
+            "elements_truncated": false,
+            "join_mismatch": 0
+          },
+          "schema": "page-analysis/v1"
+        },
+        "final_url": "https://shop.example.test/",
+        "route_template": "/",
+        "url": "https://shop.example.test/"
+      },
+      "page_id": "p-000000000414"
+    },
+    {
+      "capture_hmac": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "capture_seq": 1045,
+      "observations": {
+        "cookie_codes": [
+          {
+            "domain_attr": "absent",
+            "httponly": true,
+            "lifetime_s": null,
+            "name": "e97d4d7534086fc55c0efa50d7f3de2ea41471fec33912eef0da775976235e6d",
+            "name_class": "session_like",
+            "path_is_root": true,
+            "prefix": "__Host-",
+            "samesite": "lax",
+            "secure": true
+          },
+          {
+            "domain_attr": "absent",
+            "httponly": false,
+            "lifetime_s": 31536000,
+            "name": "ba1ed97810ade93f57de660121beaa8154d888615369352776e009d4dcf0789a",
+            "name_class": "consent_like",
+            "path_is_root": true,
+            "prefix": "none",
+            "samesite": "lax",
+            "secure": true
+          }
+        ],
+        "header_codes": {
+          "access-control-allow-credentials": {
+            "value": true
+          },
+          "access-control-allow-origin": {
+            "value": "listed"
+          },
+          "content-security-policy": {
+            "policies": [
+              {
+                "base-uri": {
+                  "hash_present": false,
+                  "host_source_count": 0,
+                  "keywords": [
+                    "'self'"
+                  ],
+                  "nonce_present": false,
+                  "schemes": [],
+                  "wildcard": false
+                },
+                "default-src": {
+                  "hash_present": false,
+                  "host_source_count": 0,
+                  "keywords": [
+                    "'self'"
+                  ],
+                  "nonce_present": false,
+                  "schemes": [],
+                  "wildcard": false
+                },
+                "frame-ancestors": {
+                  "hash_present": false,
+                  "host_source_count": 0,
+                  "keywords": [
+                    "'none'"
+                  ],
+                  "nonce_present": false,
+                  "schemes": [],
+                  "wildcard": false
+                },
+                "img-src": {
+                  "hash_present": false,
+                  "host_source_count": 0,
+                  "keywords": [
+                    "'self'"
+                  ],
+                  "nonce_present": false,
+                  "schemes": [
+                    "data:"
+                  ],
+                  "wildcard": false
+                },
+                "object-src": {
+                  "hash_present": false,
+                  "host_source_count": 0,
+                  "keywords": [
+                    "'none'"
+                  ],
+                  "nonce_present": false,
+                  "schemes": [],
+                  "wildcard": false
+                },
+                "script-src": {
+                  "hash_present": false,
+                  "host_source_count": 0,
+                  "keywords": [
+                    "'self'",
+                    "'strict-dynamic'"
+                  ],
+                  "nonce_present": true,
+                  "schemes": [],
+                  "wildcard": false
+                },
+                "style-src": {
+                  "hash_present": true,
+                  "host_source_count": 0,
+                  "keywords": [
+                    "'self'"
+                  ],
+                  "nonce_present": false,
+                  "schemes": [],
+                  "wildcard": false
+                }
+              }
+            ],
+            "unknown_directives": 0
+          },
+          "cross-origin-opener-policy": {
+            "value": "same-origin"
+          },
+          "cross-origin-resource-policy": {
+            "value": "same-origin"
+          },
+          "permissions-policy": {
+            "features": [
+              "camera",
+              "geolocation"
+            ],
+            "unknown_count": 0
+          },
+          "referrer-policy": {
+            "value": "no-referrer-when-downgrade"
+          },
+          "server": {
+            "product_token_count": 1,
+            "version_present": false
+          },
+          "strict-transport-security": {
+            "include_subdomains": true,
+            "max_age": 63072000,
+            "preload": true
+          },
+          "x-content-type-options": {
+            "nosniff": true
+          },
+          "x-frame-options": {
+            "value": "deny"
+          }
+        }
+      },
+      "page": {
+        "analysis": {
+          "elements": [
+            {
+              "form": 0,
+              "input_type": "password",
+              "path": "html/body/form[1]/input[2]",
+              "tag": "input"
+            }
+          ],
+          "forms": [
+            {
+              "action": "/account/login",
+              "action_attr": true,
+              "index": 0,
+              "method": "post"
+            }
+          ],
+          "limits": {
+            "elements_truncated": false,
+            "join_mismatch": 0
+          },
+          "schema": "page-analysis/v1"
+        },
+        "final_url": "https://shop.example.test/",
+        "route_template": "/",
+        "url": "https://shop.example.test/"
+      },
+      "page_id": "p-000000000415"
+    },
+    {
+      "capture_hmac": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "capture_seq": 1046,
+      "observations": {
+        "cookie_codes": [
+          {
+            "domain_attr": "absent",
+            "httponly": true,
+            "lifetime_s": null,
+            "name": "e97d4d7534086fc55c0efa50d7f3de2ea41471fec33912eef0da775976235e6d",
+            "name_class": "session_like",
+            "path_is_root": true,
+            "prefix": "__Host-",
+            "samesite": "lax",
+            "secure": true
+          },
+          {
+            "domain_attr": "absent",
+            "httponly": false,
+            "lifetime_s": 31536000,
+            "name": "ba1ed97810ade93f57de660121beaa8154d888615369352776e009d4dcf0789a",
+            "name_class": "consent_like",
+            "path_is_root": true,
+            "prefix": "none",
+            "samesite": "lax",
+            "secure": true
+          }
+        ],
+        "header_codes": {
+          "access-control-allow-credentials": {
+            "value": true
+          },
+          "access-control-allow-origin": {
+            "value": "listed"
+          },
+          "content-security-policy": {
+            "policies": [
+              {
+                "base-uri": {
+                  "hash_present": false,
+                  "host_source_count": 0,
+                  "keywords": [
+                    "'self'"
+                  ],
+                  "nonce_present": false,
+                  "schemes": [],
+                  "wildcard": false
+                },
+                "default-src": {
+                  "hash_present": false,
+                  "host_source_count": 0,
+                  "keywords": [
+                    "'self'"
+                  ],
+                  "nonce_present": false,
+                  "schemes": [],
+                  "wildcard": false
+                },
+                "frame-ancestors": {
+                  "hash_present": false,
+                  "host_source_count": 0,
+                  "keywords": [
+                    "'none'"
+                  ],
+                  "nonce_present": false,
+                  "schemes": [],
+                  "wildcard": false
+                },
+                "img-src": {
+                  "hash_present": false,
+                  "host_source_count": 0,
+                  "keywords": [
+                    "'self'"
+                  ],
+                  "nonce_present": false,
+                  "schemes": [
+                    "data:"
+                  ],
+                  "wildcard": false
+                },
+                "object-src": {
+                  "hash_present": false,
+                  "host_source_count": 0,
+                  "keywords": [
+                    "'none'"
+                  ],
+                  "nonce_present": false,
+                  "schemes": [],
+                  "wildcard": false
+                },
+                "script-src": {
+                  "hash_present": false,
+                  "host_source_count": 0,
+                  "keywords": [
+                    "'self'",
+                    "'strict-dynamic'"
+                  ],
+                  "nonce_present": true,
+                  "schemes": [],
+                  "wildcard": false
+                },
+                "style-src": {
+                  "hash_present": true,
+                  "host_source_count": 0,
+                  "keywords": [
+                    "'self'"
+                  ],
+                  "nonce_present": false,
+                  "schemes": [],
+                  "wildcard": false
+                }
+              }
+            ],
+            "unknown_directives": 0
+          },
+          "cross-origin-opener-policy": {
+            "value": "same-origin"
+          },
+          "cross-origin-resource-policy": {
+            "value": "same-origin"
+          },
+          "permissions-policy": {
+            "features": [
+              "camera",
+              "geolocation"
+            ],
+            "unknown_count": 0
+          },
+          "referrer-policy": {
+            "value": "strict-origin-when-cross-origin"
+          },
+          "server": {
+            "product_token_count": 1,
+            "version_present": false
+          },
+          "strict-transport-security": {
+            "include_subdomains": true,
+            "max_age": 63072000,
+            "preload": true
+          },
+          "x-content-type-options": {
+            "nosniff": true
+          },
+          "x-frame-options": {
+            "value": "deny"
+          },
+          "x-powered-by": {
+            "product_token_count": 1,
+            "version_present": true
+          }
+        }
+      },
+      "page": {
+        "analysis": {
+          "elements": [
+            {
+              "form": 0,
+              "input_type": "password",
+              "path": "html/body/form[1]/input[2]",
+              "tag": "input"
+            }
+          ],
+          "forms": [
+            {
+              "action": "/account/login",
+              "action_attr": true,
+              "index": 0,
+              "method": "post"
+            }
+          ],
+          "limits": {
+            "elements_truncated": false,
+            "join_mismatch": 0
+          },
+          "schema": "page-analysis/v1"
+        },
+        "final_url": "https://shop.example.test/",
+        "route_template": "/",
+        "url": "https://shop.example.test/"
+      },
+      "page_id": "p-000000000416"
+    }
+  ],
+  "cases": [
+    "weak_set",
+    "acao_star_with_credentials",
+    "frame_ancestors_wildcard_overrides_xfo",
+    "acao_null_with_credentials",
+    "referrer_no_referrer_when_downgrade",
+    "version_in_x_powered_by_only"
+  ],
+  "note": "Synthetic in-session page records for sec.headers_baseline (defects); header and cookie codes in the capture's parsed-code shape, host shop.example.test."
+}

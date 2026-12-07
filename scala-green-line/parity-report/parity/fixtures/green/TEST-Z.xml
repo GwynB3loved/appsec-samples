@@ -1,0 +1,6 @@
+<!-- Fictional second per-suite file. MODELLED, not measured. -->
+<testsuite name="demo.MoreSpec">
+  <testcase classname="demo.MoreSpec" name="extra"/>
+  <testcase classname="demo.MoreSpec" name="internal-extra"/>
+  <testcase classname="demo.MoreSpec" name="internal-characterizes"/>
+</testsuite>

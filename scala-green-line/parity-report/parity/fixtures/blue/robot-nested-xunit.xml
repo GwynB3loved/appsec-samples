@@ -1,0 +1,10 @@
+<!-- Fictional nested-suite shape; cases at three depths. -->
+<testsuite name="demo-a root">
+  <testcase classname="demo.nested" name="root"/>
+  <testsuite name="middle">
+    <testcase classname="demo.nested" name="middle"><failure/></testcase>
+    <testsuite name="leaf">
+      <testcase classname="demo.nested" name="leaf"><skipped/></testcase>
+    </testsuite>
+  </testsuite>
+</testsuite>

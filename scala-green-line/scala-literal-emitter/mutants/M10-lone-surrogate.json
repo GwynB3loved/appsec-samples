@@ -1,0 +1,8 @@
+{
+  "id": "M10-lone-surrogate",
+  "label": "E10-lone-surrogate",
+  "file": "scala_literal/scala_emitter.py",
+  "old": "    if any(0xd800 <= ord(char) <= 0xdfff for char in value):\n        raise ValueError(\"scala_lone_surrogate\")\n",
+  "new": "",
+  "feature_removed": "the lone surrogate check"
+}

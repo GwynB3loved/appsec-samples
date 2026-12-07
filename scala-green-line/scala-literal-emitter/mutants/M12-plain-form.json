@@ -1,0 +1,8 @@
+{
+  "id": "M12-plain-form",
+  "label": "E12-plain-form",
+  "file": "scala_literal/scala_emitter.py",
+  "old": "    parts = ['\"']",
+  "new": "    parts = ['s\"']",
+  "feature_removed": "the plain form by adding an s interpolator prefix"
+}

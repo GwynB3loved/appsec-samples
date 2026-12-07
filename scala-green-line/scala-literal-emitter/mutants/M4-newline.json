@@ -1,0 +1,8 @@
+{
+  "id": "M4-newline",
+  "label": "E4-newline",
+  "file": "scala_literal/scala_emitter.py",
+  "old": "            parts.append(\"\\\\n\")",
+  "new": "            parts.append(char)",
+  "feature_removed": "the backslash n form for a line feed"
+}

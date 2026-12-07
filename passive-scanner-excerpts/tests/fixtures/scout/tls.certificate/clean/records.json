@@ -1,0 +1,103 @@
+{
+  "source": "driver.run page_sink and validated capture.jsonl; codes projection",
+  "captures": [
+    {
+      "page_id": "p-85940e7a5b87",
+      "page": {
+        "page_id": "p-85940e7a5b87",
+        "outcome": "visited",
+        "code": null,
+        "observations": {
+          "tls_codes": {
+            "valid_from_day": 20000,
+            "valid_to_day": 20300,
+            "days_left": 200,
+            "issuer_class": "public",
+            "authorized": true,
+            "names_match": true,
+            "name_count": 2,
+            "chain_length": 2,
+            "key_type": "rsa",
+            "key_bits": 2048,
+            "sig_alg": "sha256_rsa",
+            "tls_version": "tls1_3",
+            "ocsp_must_staple": null,
+            "issuer_key": "d22384c39c7daa33cce1638032adc53ba56e3a05866d83fe43e45d79cc27c582",
+            "subject_key": "0ff783d674871a40849413d62d810d2e6a5fb5de9c3bf35f895aaa035207d1b7"
+          }
+        }
+      },
+      "capture_seq": 0,
+      "capture_line": {
+        "page_id": "p-85940e7a5b87",
+        "seq": 0,
+        "tls_codes": {
+          "authorized": true,
+          "chain_length": 2,
+          "days_left": 200,
+          "issuer_class": "public",
+          "issuer_key": "d22384c39c7daa33cce1638032adc53ba56e3a05866d83fe43e45d79cc27c582",
+          "key_bits": 2048,
+          "key_type": "rsa",
+          "name_count": 2,
+          "names_match": true,
+          "ocsp_must_staple": null,
+          "sig_alg": "sha256_rsa",
+          "subject_key": "0ff783d674871a40849413d62d810d2e6a5fb5de9c3bf35f895aaa035207d1b7",
+          "tls_version": "tls1_3",
+          "valid_from_day": 20000,
+          "valid_to_day": 20300
+        }
+      }
+    },
+    {
+      "page_id": "p-139a3c1185d2",
+      "page": {
+        "page_id": "p-139a3c1185d2",
+        "outcome": "visited",
+        "code": null,
+        "observations": {
+          "tls_codes": {
+            "valid_from_day": 20000,
+            "valid_to_day": 20300,
+            "days_left": 200,
+            "issuer_class": "public",
+            "authorized": true,
+            "names_match": true,
+            "name_count": 2,
+            "chain_length": 2,
+            "key_type": "rsa",
+            "key_bits": 2048,
+            "sig_alg": "sha256_rsa",
+            "tls_version": "tls1_3",
+            "ocsp_must_staple": null,
+            "issuer_key": "d22384c39c7daa33cce1638032adc53ba56e3a05866d83fe43e45d79cc27c582",
+            "subject_key": "0ff783d674871a40849413d62d810d2e6a5fb5de9c3bf35f895aaa035207d1b7"
+          }
+        }
+      },
+      "capture_seq": 1,
+      "capture_line": {
+        "page_id": "p-139a3c1185d2",
+        "seq": 1,
+        "tls_codes": {
+          "authorized": true,
+          "chain_length": 2,
+          "days_left": 200,
+          "issuer_class": "public",
+          "issuer_key": "d22384c39c7daa33cce1638032adc53ba56e3a05866d83fe43e45d79cc27c582",
+          "key_bits": 2048,
+          "key_type": "rsa",
+          "name_count": 2,
+          "names_match": true,
+          "ocsp_must_staple": null,
+          "sig_alg": "sha256_rsa",
+          "subject_key": "0ff783d674871a40849413d62d810d2e6a5fb5de9c3bf35f895aaa035207d1b7",
+          "tls_version": "tls1_3",
+          "valid_from_day": 20000,
+          "valid_to_day": 20300
+        }
+      }
+    }
+  ]
+}

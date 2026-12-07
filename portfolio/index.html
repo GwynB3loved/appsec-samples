@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>An ethical-hacker portfolio: application security testing</title>
+<meta name="description" content="An ethical-hacker portfolio: the full ethical vulnerability lifecycle, shown on my own systems — a self-built web application, a web testing workbench and my home-lab server, in seven documents.">
+<style>
+  /* Self-contained: no script, no external request. Fonts load by relative path from fonts/ (OFL 1.1, notices in fonts/licenses/). */
+  @font-face { font-family: "Newsreader"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("fonts/newsreader-latin.woff2") format("woff2"); }
+  @font-face { font-family: "Public Sans"; font-style: normal; font-weight: 300 800; font-display: swap; src: url("fonts/public-sans-latin.woff2") format("woff2"); }
+  @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/ibm-plex-mono-latin-400.woff2") format("woff2"); }
+
+  :root {
+    color-scheme: light;
+    --font-display: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --font-body: "Public Sans", "Helvetica Neue", Helvetica, "Segoe UI", system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    /* light (ivory) */
+    --canvas: #F4F0E8; --surface: #FFFCF7; --raised: #EEE7DC;
+    --line: #CFC4B3; --line-strong: #786858;
+    --text: #241F2C; --text-2: #50475A; --muted: #655C6D;
+    --accent: #705016; --accent-hover: #513907; --accent-ink: #FFFCF7; --focus: #705016;
+    --geometry: #8A6F33;
+    --track-app: #705016; --track-wb: #1d5c8f; --track-srv: #3E3950; --track-all: #655C6D;
+    --radius: 5px; --radius-lg: 8px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --canvas: #0B0A11; --surface: #12111A; --raised: #1B1925;
+      --line: #302C3F; --line-strong: #7C7288;
+      --text: #EDE8DF; --text-2: #AEA596; --muted: #948B7E;
+      --accent: #E5C98E; --accent-hover: #F3E3C0; --accent-ink: #07060A; --focus: #E5C98E;
+      --geometry: #A2823C;
+      --track-app: #E5C98E; --track-wb: #8FC2EC; --track-srv: #C9C0E2; --track-all: #948B7E;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--canvas); color: var(--text); font: 400 1rem/1.65 var(--font-body); overflow-x: clip; }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .22em; }
+  a:hover { color: var(--accent-hover); }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 3px; }
+  h1, h2, h3, p, dl, dd, figure { margin: 0; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.12; letter-spacing: -.015em; text-wrap: balance; }
+  h1 { font-size: clamp(2.25rem, 4.6vw, 3.5rem); font-weight: 300; letter-spacing: -.02em; line-height: 1.06; }
+  h2 { font-size: clamp(1.6rem, 2.8vw, 2.125rem); }
+  h3 { font-size: 1.3rem; }
+  p, li { max-width: 68ch; }
+  .wrap { width: min(1120px, 100% - 2 * clamp(20px, 5vw, 56px)); margin-inline: auto; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .skip { position: absolute; left: 1rem; top: -8rem; z-index: 20; padding: .7rem 1rem; background: var(--accent); color: var(--accent-ink); text-decoration: none; border-radius: var(--radius); }
+  .skip:focus { top: 1rem; outline-color: var(--text); }
+  .skip:hover { color: var(--accent-ink); }
+
+  /* type roles */
+  .eyebrow { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 14px; }
+  .eyebrow .sep { color: var(--muted); padding-inline: .5em; }
+  .lead { font-family: var(--font-display); font-size: clamp(1.2rem, 1.9vw, 1.45rem); line-height: 1.42; color: var(--text-2); max-width: 42em; }
+  .who { margin-top: 18px; color: var(--text-2); font-size: .95rem; }
+  .who span { display: inline-block; max-width: 100%; }
+  .who span:not(:last-child)::after { content: "\00B7" / ""; padding-inline: .55em; color: var(--muted); }
+  .file { font-family: var(--font-mono); font-size: .78rem; letter-spacing: .02em; color: var(--text-2); overflow-wrap: anywhere; }
+
+  /* header */
+  .masthead { padding-block: clamp(36px, 6vw, 72px) clamp(28px, 4vw, 44px); border-bottom: 1px solid var(--line); }
+  .masthead h1 { margin: 0 0 18px; }
+  .onpage { margin-top: 26px; }
+  .onpage ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 0; padding: 0; }
+  .onpage a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--radius); color: var(--text); text-decoration: none; font-size: .92rem; background: var(--surface); }
+  .onpage a:hover { border-color: var(--line-strong); color: var(--accent); }
+
+  /* sections */
+  .section { padding-block: clamp(40px, 6vw, 72px); border-bottom: 1px solid var(--line); }
+  .section:last-child { border-bottom: 0; }
+  .section-head { display: grid; gap: 12px; margin-bottom: clamp(22px, 3vw, 34px); }
+  .section-head p:not(.eyebrow) { color: var(--text-2); max-width: 64ch; }
+  .section-head .eyebrow { margin: 0; }
+
+  /* evidence marks: mono label, glyph and word, never colour alone */
+  .mark { display: inline-flex; align-items: center; gap: .45em; font-family: var(--font-mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; line-height: 1.4; padding: 1px 8px; border: 1px solid var(--track, var(--line-strong)); border-radius: 3px; color: var(--track, var(--text-2)); background: var(--surface); white-space: nowrap; }
+  .mark::before { font-size: .95em; }
+  .m-app { --track: var(--track-app); }
+  .m-wb { --track: var(--track-wb); }
+  .m-srv { --track: var(--track-srv); }
+  .m-all { --track: var(--track-all); }
+  .m-app::before { content: "\25CF" / ""; }
+  .m-wb::before { content: "\25C6" / ""; }
+  .m-srv::before { content: "\25C9" / ""; }
+  .m-all::before { content: "\25CE" / ""; }
+  .mark.ref { --track: var(--text-2); border-style: dashed; }
+  .mark.ref::before { content: "\25CB" / ""; }
+  .mark.pages { --track: var(--text-2); border-color: var(--line); }
+
+  /* the lifecycle: a numbered ring of steps */
+  .cycle { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 14px; }
+  .cycle > li { counter-increment: s; position: relative; min-width: 0; max-width: none; padding: 18px 20px 16px; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: var(--radius-lg); display: grid; gap: 6px; align-content: start; }
+  .cycle > li .n { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .1em; color: var(--accent); }
+  .cycle > li .n::before { content: counter(s, decimal-leading-zero) / ""; }
+  .cycle h3 { font-size: 1.12rem; }
+  .cycle p { color: var(--text-2); font-size: .92rem; }
+  .cycle .tie { font-family: var(--font-mono); font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+
+  /* three bodies */
+  .bodies { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); }
+  .bodies > li { max-width: none; min-width: 0; padding: 22px 26px 6px 0; display: grid; align-content: start; gap: 10px; }
+  .bodies > li + li { padding-left: 26px; border-left: 1px solid var(--line); }
+  .bodies h3 { font-size: 1.4rem; }
+  .bodies p { color: var(--text-2); font-size: .96rem; }
+  .bodies .read { font-size: .92rem; color: var(--text-2); }
+  .bodies .mark { justify-self: start; }
+  .bodies .read a { font-weight: 500; }
+
+  /* cards */
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+  .card { position: relative; min-width: 0; max-width: none; display: flex; flex-direction: column; gap: 10px; padding: 20px 22px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+  .card:hover { border-color: var(--line-strong); }
+  .card h3 { font-size: 1.32rem; }
+  .card h3 a { color: var(--text); text-decoration: none; }
+  .card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  .card h3 a:hover { color: var(--accent); text-decoration: underline; }
+  @supports selector(:has(*)) {
+    .card h3 a:focus-visible { outline: none; }
+    .card:has(h3 a:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px; }
+  }
+  .card .num { display: block; font-family: var(--font-mono); font-size: .75rem; letter-spacing: .1em; color: var(--accent); margin-bottom: 6px; }
+  .card p { color: var(--text-2); font-size: .95rem; }
+  .card .meta { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+
+  /* footer */
+  .foot { padding-block: 34px 40px; color: var(--text-2); font-size: .92rem; border-top: 1px solid var(--line); }
+  .foot .wrap { display: grid; gap: 22px; }
+  @media (min-width: 860px) { .foot .wrap { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .foot h2 { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; font-weight: 400; }
+
+  @media (max-width: 860px) {
+    .bodies { grid-template-columns: 1fr; }
+    .bodies > li, .bodies > li + li { padding: 18px 0 14px; border-left: 0; border-bottom: 1px solid var(--line); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+  @media (forced-colors: active) {
+    .mark, .card, .onpage a, .cycle > li { border-color: CanvasText; }
+  }
+  @media print {
+    body { background: #FFFFFF; color: #241F2C; }
+    .skip, .onpage { display: none; }
+    .card, .cycle > li { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="eyebrow">Application security testing<span class="sep" aria-hidden="true">/</span>Portfolio</p>
+    <h1>An ethical-hacker portfolio: the vulnerability lifecycle, shown on systems I own</h1>
+    <p class="lead">An ethical hacker finds vulnerabilities, reports them, and helps see them fixed and kept fixed. In my professional test automation work I have run security checks inside my testing for years: access and permission, bad input, multi-factor sign-in, and retests of security fixes. On my own time I design and run three systems of my own — a self-built web application and security sandbox (Five Rivers), a web testing workbench (LumenPort) and the home-lab server that hosts them — where I own the whole lifecycle. This portfolio shows that lifecycle, on systems I own or am authorized to test.</p>
+    <p class="who"><span>Built with AI coding tools under the author's direction, checked by the author.</span></p>
+    <nav class="onpage" aria-label="On this page">
+      <ul>
+        <li><a href="#lifecycle">The ethical vulnerability lifecycle</a></li>
+        <li><a href="#documents">The seven documents</a></li>
+        <li><a href="#evidence">Where the evidence comes from</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="section" id="lifecycle" aria-labelledby="lifecycle-h">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Scope, find, report, fix, retest</p>
+      <h2 id="lifecycle-h">The ethical vulnerability lifecycle</h2>
+      <p>Every piece of evidence in this portfolio sits on one of these steps. I test only systems I own or am authorized to test, I say plainly what I did not check, and I never call a gap a pass. Application security testing commonly uses SAST, DAST and third-party SCA scanners; I have not used those tools yet, and my first hands-on runs are planned in a practice lab. The steps below are the same disciplines, done by reading code and by hand.</p>
+    </div>
+    <ol class="cycle" role="list">
+      <li>
+        <span class="n" aria-hidden="true"></span>
+        <h3>Authorized scope &amp; rules of engagement</h3>
+        <p>Written scope first: whose system, which hosts, what is in bounds. Read freely; ask before changing a site; back up before any destructive test; never an employer's, customer's or client's page.</p>
+        <p class="tie">Area: all SDLC phases</p>
+      </li>
+      <li>
+        <span class="n" aria-hidden="true"></span>
+        <h3>Find</h3>
+        <p>A full code-reading review (SAST-style), dynamic checks on a throwaway copy (DAST-style), a dependency and advisory review (SCA-style), and a crawl-and-check of the running site.</p>
+        <p class="tie">Area: web apps &amp; REST APIs</p>
+      </li>
+      <li>
+        <span class="n" aria-hidden="true"></span>
+        <h3>Triage with severity</h3>
+        <p>Each finding gets a severity and a class. I map findings to the OWASP Top 10, CWE and ASVS, and an independent reviewer tries to disprove each one before it stands.</p>
+        <p class="tie">Area: OWASP Top 10</p>
+      </li>
+      <li>
+        <span class="n" aria-hidden="true"></span>
+        <h3>Report</h3>
+        <p>A report that states scope, what was not checked, and every finding with its evidence. Gaps travel with the results. Two independent fact-checks correct the report before it is acted on.</p>
+        <p class="tie">Area: analyse &amp; interpret</p>
+      </li>
+      <li>
+        <span class="n" aria-hidden="true"></span>
+        <h3>Fix</h3>
+        <p>The smallest fix that closes the finding, built and then independently reviewed. I read the finding, show the developer where and how to fix it, and confirm the change.</p>
+        <p class="tie">Area: support remediation</p>
+      </li>
+      <li>
+        <span class="n" aria-hidden="true"></span>
+        <h3>Retest</h3>
+        <p>The fix is re-run on a throwaway copy, and the retest is meant to cover both database engines. A fix is not done until the retest passes and the old fault no longer shows.</p>
+        <p class="tie">Area: verification</p>
+      </li>
+      <li>
+        <span class="n" aria-hidden="true"></span>
+        <h3>Keep a regression test</h3>
+        <p>Every security claim is traced to a test; a claim with no proving test is marked a gap. A release security test stage is defined and run by hand each release, so a closed finding is meant to stay closed.</p>
+        <p class="tie">Area: automation &amp; CI</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="documents" aria-labelledby="documents-h">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Seven documents</p>
+      <h2 id="documents-h">The documents</h2>
+      <p>Each opens as a PDF, sized for US Letter. Documents 01 to 03 are the case, the lifecycle and the OWASP Top 10. Documents 04 to 06 are the three bodies of evidence, and 07 is where the work goes past a typical brief.</p>
+    </div>
+    <ul class="cards" role="list">
+      <li class="card">
+        <span class="num" aria-hidden="true">01</span>
+        <h3><a href="01-READ-ME-FIRST.pdf">01 Read me first <span class="sr">(PDF)</span></a></h3>
+        <p>The case in one page, the honest limits, the file list and two reading paths.</p>
+        <p class="file">01-READ-ME-FIRST.pdf</p>
+        <p class="meta"><span class="mark m-all">All</span><span class="mark pages">2 pages</span></p>
+      </li>
+      <li class="card">
+        <span class="num" aria-hidden="true">02</span>
+        <h3><a href="02-LIFECYCLE.pdf">02 The vulnerability lifecycle <span class="sr">(PDF)</span></a></h3>
+        <p>The lifecycle in depth, a glance dashboard, the SDLC mapping, and common application security work mapped to it, with my real evidence and my honest gaps.</p>
+        <p class="file">02-LIFECYCLE.pdf</p>
+        <p class="meta"><span class="mark m-all">All</span><span class="mark pages">3 pages</span></p>
+      </li>
+      <li class="card">
+        <span class="num" aria-hidden="true">03</span>
+        <h3><a href="03-OWASP-TOP-10.pdf">03 OWASP Top 10 <span class="sr">(PDF)</span></a></h3>
+        <p>Each of the ten items: what it is, its impact, its fix, and where my own testing has touched it. Marked plainly where my tie is a real test and where it is still learning.</p>
+        <p class="file">03-OWASP-TOP-10.pdf</p>
+        <p class="meta"><span class="mark m-all">Reference</span><span class="mark pages">2 pages</span></p>
+      </li>
+      <li class="card">
+        <span class="num" aria-hidden="true">04</span>
+        <h3><a href="04-WEB-APPLICATION.pdf">04 Security testing on my web application <span class="sr">(PDF)</span></a></h3>
+        <p>My own web system and test sandbox: the scoped review method, the named security claims and the regression tests designed to keep them, and the security controls by OWASP class, each with its regression test.</p>
+        <p class="file">04-WEB-APPLICATION.pdf</p>
+        <p class="meta"><span class="mark m-app">Web app</span><span class="mark pages">4 pages</span></p>
+      </li>
+      <li class="card">
+        <span class="num" aria-hidden="true">05</span>
+        <h3><a href="05-WEB-TESTING-WORKBENCH.pdf">05 Security testing in my web testing workbench <span class="sr">(PDF)</span></a></h3>
+        <p>My web testing workbench: the coverage radar's security checks, an output safety kit that reviews outputs for secrets and private data (being strengthened to an allowlist), and mutation testing as proof that the checks really catch faults.</p>
+        <p class="file">05-WEB-TESTING-WORKBENCH.pdf</p>
+        <p class="meta"><span class="mark m-wb">Workbench</span><span class="mark pages">3 pages</span></p>
+      </li>
+      <li class="card">
+        <span class="num" aria-hidden="true">06</span>
+        <h3><a href="06-FAULT-DETECTION.pdf">06 Home-lab server fault detection <span class="sr">(PDF)</span></a></h3>
+        <p>The find-report-resolve flow in action: the workbench pointed at a site returns findings with evidence and gaps, and my home-lab server finds its own faults through the output safety kit and independent code reviews.</p>
+        <p class="file">06-FAULT-DETECTION.pdf</p>
+        <p class="meta"><span class="mark m-srv">Server</span><span class="mark pages">3 pages</span></p>
+      </li>
+      <li class="card">
+        <span class="num" aria-hidden="true">07</span>
+        <h3><a href="07-BEYOND-THE-BASELINE.pdf">07 Beyond the baseline <span class="sr">(PDF)</span></a></h3>
+        <p>Where my evidenced work goes past a typical application security testing brief, area by area: proof discipline, accessibility, whole-site assessment, data protection, independent review and built-in ethics.</p>
+        <p class="file">07-BEYOND-THE-BASELINE.pdf</p>
+        <p class="meta"><span class="mark m-all">Beyond</span><span class="mark pages">1 page</span></p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="evidence" aria-labelledby="evidence-h">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Three bodies of evidence, all mine</p>
+      <h2 id="evidence-h">Where the evidence comes from</h2>
+      <p>Everything shown is from systems I own or am authorized to test. No employer, customer or client code, data, accounts or network access appears here, and no third-party site's vulnerabilities are shown. The application and the workbench were built by AI agents under my direction; I designed them, set their rules, decided every policy, had every test run and checked the results.</p>
+    </div>
+    <ul class="bodies" role="list">
+      <li>
+        <span class="mark m-app">Web app</span>
+        <h3>A system I own, reviewed end to end</h3>
+        <p>My own web system, and my test sandbox. It had a scoped, full code-reading security review across ten areas, each finding put to an independent panel and mapped to CWE and ASVS, and named security claims each paired with a regression test.</p>
+        <p class="read">Read: <a href="04-WEB-APPLICATION.pdf">04 Web application (PDF)</a></p>
+      </li>
+      <li>
+        <span class="mark m-wb">Workbench</span>
+        <h3>A workbench that finds and reports</h3>
+        <p>My local web testing workbench. It crawls a site, runs security and accessibility checks from a registry, and writes a report that owns its gaps. A coverage radar measures what it can and cannot see; mutation testing proves the checks.</p>
+        <p class="read">Read: <a href="05-WEB-TESTING-WORKBENCH.pdf">05 Workbench (PDF)</a></p>
+      </li>
+      <li>
+        <span class="mark m-srv">Server</span>
+        <h3>A server that finds its own faults</h3>
+        <p>My home-lab server, where my systems and build jobs run. An output safety kit reviews outputs for leaked secrets and private data (it is being strengthened to an allowlist), and independent reviews catch faults in generated code. Fault detection on the system itself.</p>
+        <p class="read">Read: <a href="06-FAULT-DETECTION.pdf">06 Home-lab server fault detection (PDF)</a></p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <section aria-labelledby="eth-h">
+      <h2 id="eth-h">Ethics</h2>
+      <p>I test only systems I own or am authorized to test: my web application, the workbench's fictional fixtures and my own sites. The workbench's early versions also made passive, single-page visits to two public demo pages. No finding here is from an employer's, customer's or client's page. Scope and rules of engagement come first, always.</p>
+    </section>
+    <section aria-labelledby="own-h">
+      <h2 id="own-h">Ownership</h2>
+      <p>The application and the workbench are my own work, built on my own time and my own equipment, with no employer, customer or client code, data, accounts or network access. The systems themselves are not published here; these documents describe them.</p>
+    </section>
+    <section aria-labelledby="a11y-h">
+      <h2 id="a11y-h">Accessibility</h2>
+      <p>Made to model the care the work needs: real headings, table headers, a text equivalent for every visual, and colour never the only signal. This page follows your system's light or dark setting and works offline.</p>
+    </section>
+  </div>
+</footer>
+</body>
+</html>

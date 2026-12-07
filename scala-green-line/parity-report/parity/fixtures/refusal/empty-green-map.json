@@ -1,0 +1,18 @@
+{
+  "schema": "scala.twin-map/v1",
+  "project": "demo-a",
+  "claims": [
+    {
+      "claim_id": "BAD-C1",
+      "title": "missing twin",
+      "layer": "browser",
+      "in_scope": true,
+      "status": "twin",
+      "blue_ids": [
+        "demo.robot::opens"
+      ],
+      "green_ids": [],
+      "finding_id": null
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fictional testsuites shape. -->
+<testsuites>
+  <testsuite name="demo-a blue" tests="8">
+    <testcase classname="demo.blue" name="opens|page"><properties/><system-out/><system-err/></testcase>
+    <testcase classname="demo.blue" name="rejects"><failure message="fictional failure"/></testcase>
+    <testcase classname="demo.blue" name="errors"><error message="fictional error"/></testcase>
+    <testcase classname="demo.blue" name="paused"><skipped/></testcase>
+    <testcase classname="demo.blue" name="pending"/>
+    <testcase classname="demo.blue" name="internal"/>
+    <testcase classname="demo.blue" name="CaseSensitive"/>
+    <testcase classname="demo.blue" name="bad-and-skipped"><skipped/><failure/></testcase>
+  </testsuite>
+</testsuites>

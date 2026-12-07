@@ -1,0 +1,458 @@
+{
+  "schema": "scala.parity/v1",
+  "project": "demo-a",
+  "run": {
+    "schema": "scala.parity-run/v1",
+    "project": "demo-a",
+    "tree": "sha256:1111111111111111",
+    "image": "sha256:2222222222222222",
+    "blue_runner_image": "sha256:3333333333333333",
+    "green_runner_image": "sha256:4444444444444444"
+  },
+  "inputs": [
+    {
+      "color": "blue",
+      "name": "pytest-junit.xml",
+      "sha256": "sha256:1f6a16c3f39c7f90"
+    },
+    {
+      "color": "blue",
+      "name": "robot-nested-xunit.xml",
+      "sha256": "sha256:4b14b4a22cae7321"
+    },
+    {
+      "color": "blue",
+      "name": "robot-xunit.xml",
+      "sha256": "sha256:85ffd7fd42caab4f"
+    },
+    {
+      "color": "green",
+      "name": "TEST-A.xml",
+      "sha256": "sha256:fefb9e9f43b71b5c"
+    },
+    {
+      "color": "green",
+      "name": "TEST-Z.xml",
+      "sha256": "sha256:eb1c25866e2c7a28"
+    },
+    {
+      "color": "kill-matrix",
+      "name": "kill-matrix.json",
+      "sha256": "sha256:2bfaaf3d2fb974d8"
+    },
+    {
+      "color": "run-record",
+      "name": "run-record.json",
+      "sha256": "sha256:4c63df16a2e27a1e"
+    },
+    {
+      "color": "twin-map",
+      "name": "twin-map.json",
+      "sha256": "sha256:6176ca53067e89c1"
+    }
+  ],
+  "rows": [
+    {
+      "claim_id": "DA-C1",
+      "title": "opens a page",
+      "layer": "black-box",
+      "in_scope": true,
+      "blue_ids": [
+        "demo.blue::opens|page",
+        "demo.robot::opens"
+      ],
+      "green_ids": [
+        "demo.OpenSpec::opens|page"
+      ],
+      "tree": "sha256:1111111111111111",
+      "image": "sha256:2222222222222222",
+      "blue_verdict": "pass",
+      "green_verdict": "pass",
+      "match": "yes",
+      "blue_kills": [
+        "MX-1",
+        "MX-2"
+      ],
+      "green_kills": [
+        "MX-1",
+        "MX-3"
+      ],
+      "missing_green_kills": [
+        "MX-2"
+      ],
+      "status": "twin",
+      "finding_id": null,
+      "expected": {
+        "status": 200,
+        "body": [
+          "hello",
+          null
+        ]
+      },
+      "note": "Fictional claim | with a note."
+    },
+    {
+      "claim_id": "DA-C10",
+      "title": "new green check",
+      "layer": "generated",
+      "in_scope": true,
+      "blue_ids": [],
+      "green_ids": [
+        "demo.MoreSpec::extra"
+      ],
+      "tree": "sha256:1111111111111111",
+      "image": "sha256:2222222222222222",
+      "blue_verdict": "not_run",
+      "green_verdict": "pass",
+      "match": "no",
+      "blue_kills": [],
+      "green_kills": [],
+      "missing_green_kills": [],
+      "status": "green-only",
+      "finding_id": null
+    },
+    {
+      "claim_id": "DA-C11",
+      "title": "internal new check",
+      "layer": "integration",
+      "in_scope": false,
+      "blue_ids": [],
+      "green_ids": [
+        "demo.MoreSpec::internal-extra"
+      ],
+      "tree": "sha256:1111111111111111",
+      "image": "sha256:2222222222222222",
+      "blue_verdict": "not_run",
+      "green_verdict": "pass",
+      "match": "no",
+      "blue_kills": [],
+      "green_kills": [],
+      "missing_green_kills": [],
+      "status": "green-only",
+      "finding_id": null
+    },
+    {
+      "claim_id": "DA-C12",
+      "title": "internal characterization",
+      "layer": "unit",
+      "in_scope": false,
+      "blue_ids": [],
+      "green_ids": [
+        "demo.MoreSpec::internal-characterizes"
+      ],
+      "tree": "sha256:1111111111111111",
+      "image": "sha256:2222222222222222",
+      "blue_verdict": "not_run",
+      "green_verdict": "pass",
+      "match": "no",
+      "blue_kills": [],
+      "green_kills": [],
+      "missing_green_kills": [],
+      "status": "expected-fail",
+      "finding_id": "F-12"
+    },
+    {
+      "claim_id": "DA-C13",
+      "title": "internal twin",
+      "layer": "integration",
+      "in_scope": false,
+      "blue_ids": [
+        "demo.nested::root"
+      ],
+      "green_ids": [
+        "demo.MoreSpec::extra"
+      ],
+      "tree": "sha256:1111111111111111",
+      "image": "sha256:2222222222222222",
+      "blue_verdict": "pass",
+      "green_verdict": "pass",
+      "match": "yes",
+      "blue_kills": [],
+      "green_kills": [],
+      "missing_green_kills": [],
+      "status": "twin",
+      "finding_id": null
+    },
+    {
+      "claim_id": "DA-C2",
+      "title": "rejection agrees",
+      "layer": "acceptance",
+      "in_scope": true,
+      "blue_ids": [
+        "demo.blue::rejects"
+      ],
+      "green_ids": [
+        "demo.OpenSpec::rejects"
+      ],
+      "tree": "sha256:1111111111111111",
+      "image": "sha256:2222222222222222",
+      "blue_verdict": "fail",
+      "green_verdict": "fail",
+      "match": "yes",
+      "blue_kills": [],
+      "green_kills": [],
+      "missing_green_kills": [],
+      "status": "twin",
+      "finding_id": null
+    },
+    {
+      "claim_id": "DA-C3",
+      "title": "error agrees",
+      "layer": "browser",
+      "in_scope": true,
+      "blue_ids": [
+        "demo.blue::errors"
+      ],
+      "green_ids": [
+        "demo.OpenSpec::errors"
+      ],
+      "tree": "sha256:1111111111111111",
+      "image": "sha256:2222222222222222",
+      "blue_verdict": "fail",
+      "green_verdict": "fail",
+      "match": "yes",
+      "blue_kills": [],
+      "green_kills": [],
+      "missing_green_kills": [],
+      "status": "twin",
+      "finding_id": null
+    },
+    {
+      "claim_id": "DA-C4",
+      "title": "paused check",
+      "layer": "generated",
+      "in_scope": true,
+      "blue_ids": [
+        "demo.blue::paused"
+      ],
+      "green_ids": [
+        "demo.OpenSpec::paused"
+      ],
+      "tree": "sha256:1111111111111111",
+      "image": "sha256:2222222222222222",
+      "blue_verdict": "skip",
+      "green_verdict": "skip",
+      "match": "no",
+      "blue_kills": [],
+      "green_kills": [],
+      "missing_green_kills": [],
+      "status": "twin",
+      "finding_id": null
+    },
+    {
+      "claim_id": "DA-C5",
+      "title": "missing green result",
+      "layer": "acceptance",
+      "in_scope": true,
+      "blue_ids": [
+        "demo.blue::pending"
+      ],
+      "green_ids": [
+        "demo.OpenSpec::absent"
+      ],
+      "tree": "sha256:1111111111111111",
+      "image": "sha256:2222222222222222",
+      "blue_verdict": "pass",
+      "green_verdict": "not_run",
+      "match": "no",
+      "blue_kills": [],
+      "green_kills": [],
+      "missing_green_kills": [],
+      "status": "twin",
+      "finding_id": null
+    },
+    {
+      "claim_id": "DA-C6",
+      "title": "outside check awaits twin",
+      "layer": "browser",
+      "in_scope": true,
+      "blue_ids": [
+        "demo.robot::opens"
+      ],
+      "green_ids": [],
+      "tree": "sha256:1111111111111111",
+      "image": "sha256:2222222222222222",
+      "blue_verdict": "pass",
+      "green_verdict": "not_run",
+      "match": "no",
+      "blue_kills": [
+        "MX-1"
+      ],
+      "green_kills": [],
+      "missing_green_kills": [],
+      "status": "blue-only",
+      "finding_id": null
+    },
+    {
+      "claim_id": "DA-C7",
+      "title": "internal stays blue",
+      "layer": "unit",
+      "in_scope": false,
+      "blue_ids": [
+        "demo.blue::internal"
+      ],
+      "green_ids": [],
+      "tree": "sha256:1111111111111111",
+      "image": "sha256:2222222222222222",
+      "blue_verdict": "pass",
+      "green_verdict": "not_run",
+      "match": "no",
+      "blue_kills": [],
+      "green_kills": [],
+      "missing_green_kills": [],
+      "status": "blue-only (stays blue)",
+      "finding_id": null
+    },
+    {
+      "claim_id": "DA-C8",
+      "title": "current behavior",
+      "layer": "black-box",
+      "in_scope": true,
+      "blue_ids": [],
+      "green_ids": [
+        "demo.OpenSpec::characterizes"
+      ],
+      "tree": "sha256:1111111111111111",
+      "image": "sha256:2222222222222222",
+      "blue_verdict": "not_run",
+      "green_verdict": "pass",
+      "match": "no",
+      "blue_kills": [],
+      "green_kills": [],
+      "missing_green_kills": [],
+      "status": "expected-fail",
+      "finding_id": "F-8"
+    },
+    {
+      "claim_id": "DA-C9",
+      "title": "case-sensitive names",
+      "layer": "black-box",
+      "in_scope": true,
+      "blue_ids": [
+        "demo.blue::CaseSensitive"
+      ],
+      "green_ids": [
+        "demo.OpenSpec::CaseSensitive"
+      ],
+      "tree": "sha256:1111111111111111",
+      "image": "sha256:2222222222222222",
+      "blue_verdict": "pass",
+      "green_verdict": "not_run",
+      "match": "no",
+      "blue_kills": [],
+      "green_kills": [],
+      "missing_green_kills": [],
+      "status": "twin",
+      "finding_id": null
+    }
+  ],
+  "summary": {
+    "row_count": 13,
+    "status_counts": {
+      "twin": 7,
+      "green-only": 2,
+      "blue-only": 2,
+      "expected-fail": 2
+    },
+    "match_yes": 4,
+    "in_scope_rows": 9,
+    "blockers": [
+      {
+        "claim_id": "DA-C4",
+        "code": "no_match"
+      },
+      {
+        "claim_id": "DA-C5",
+        "code": "no_match"
+      },
+      {
+        "claim_id": "DA-C6",
+        "code": "blue_only"
+      },
+      {
+        "claim_id": "DA-C9",
+        "code": "no_match"
+      }
+    ],
+    "parity_complete": false,
+    "kill_matrix_given": true,
+    "kill_gaps": [
+      "DA-C1"
+    ],
+    "statement": "This is criterion 1 for one run only; it is not a cutover decision; cutover needs the owner's written approval."
+  },
+  "kill_matrix": [
+    {
+      "mutant_id": "MX-1",
+      "mutant_digest": "sha256:1111111111111111",
+      "tree": "sha256:1111111111111111",
+      "image": "sha256:2222222222222222",
+      "color": "blue",
+      "test_id": "demo.blue::opens|page",
+      "verdict": "killed"
+    },
+    {
+      "mutant_id": "MX-1",
+      "mutant_digest": "sha256:1111111111111111",
+      "tree": "sha256:1111111111111111",
+      "image": "sha256:2222222222222222",
+      "color": "blue",
+      "test_id": "demo.robot::opens",
+      "verdict": "killed"
+    },
+    {
+      "mutant_id": "MX-1",
+      "mutant_digest": "sha256:1111111111111111",
+      "tree": "sha256:1111111111111111",
+      "image": "sha256:2222222222222222",
+      "color": "green",
+      "test_id": "demo.OpenSpec::opens|page",
+      "verdict": "killed"
+    },
+    {
+      "mutant_id": "MX-2",
+      "mutant_digest": "sha256:2222222222222222",
+      "tree": "sha256:1111111111111111",
+      "image": "sha256:2222222222222222",
+      "color": "blue",
+      "test_id": "demo.blue::opens|page",
+      "verdict": "killed"
+    },
+    {
+      "mutant_id": "MX-2",
+      "mutant_digest": "sha256:2222222222222222",
+      "tree": "sha256:1111111111111111",
+      "image": "sha256:2222222222222222",
+      "color": "green",
+      "test_id": "demo.OpenSpec::opens|page",
+      "verdict": "survived"
+    },
+    {
+      "mutant_id": "MX-3",
+      "mutant_digest": "sha256:3333333333333333",
+      "tree": "sha256:1111111111111111",
+      "image": "sha256:2222222222222222",
+      "color": "green",
+      "test_id": "demo.OpenSpec::opens|page",
+      "verdict": "killed"
+    },
+    {
+      "mutant_id": "MX-4",
+      "mutant_digest": "sha256:4444444444444444",
+      "tree": "sha256:1111111111111111",
+      "image": "sha256:2222222222222222",
+      "color": "blue",
+      "test_id": "demo.blue::opens|page",
+      "verdict": "void"
+    },
+    {
+      "mutant_id": "MX-4",
+      "mutant_digest": "sha256:4444444444444444",
+      "tree": "sha256:1111111111111111",
+      "image": "sha256:2222222222222222",
+      "color": "green",
+      "test_id": "demo.OpenSpec::opens|page",
+      "verdict": "void"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "M9-supplementary",
+  "label": "E9-supplementary",
+  "file": "scala_literal/scala_emitter.py",
+  "old": "            parts.append(f\"\\\\u{high:04x}\\\\u{low:04x}\")",
+  "new": "            parts.append(f\"\\\\u{codepoint:04x}\")",
+  "feature_removed": "the UTF-16 surrogate pair split for a supplementary character"
+}

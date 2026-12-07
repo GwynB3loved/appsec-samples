@@ -1,0 +1,8 @@
+{
+  "id": "M8-non-ascii",
+  "label": "E8-non-ascii",
+  "file": "scala_literal/scala_emitter.py",
+  "old": "            parts.append(f\"\\\\u{codepoint:04x}\")",
+  "new": "            parts.append(char)",
+  "feature_removed": "the Unicode escape for a BMP non-ASCII character"
+}

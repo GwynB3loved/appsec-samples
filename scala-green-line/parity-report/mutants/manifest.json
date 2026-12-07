@@ -1,0 +1,178 @@
+{
+  "schema": "scala.parity-mutants/v1",
+  "tool_sha256": "449614043238c89f6227cc2d27ffc8a444fd05f916a1f06eea532863cc0c1d7a",
+  "goldens": {
+    "parity.md": "b74e83a714ff48f4fcb0d56351a80ffdda30aa240cf73edd1240893a1abfaac6",
+    "parity.json": "7fed37e1098a32a284a9bb185c227f37dc24f3d8f9ec288e963ab9a931acb089"
+  },
+  "mutants": [
+    {
+      "id": "M-01",
+      "requirement": "R-04",
+      "test_id": "ParityTests.test_R04_skip_is_not_pass",
+      "label": "[R-04]",
+      "feature": "skip counts as pass",
+      "operator_sha256": "e1ac62b5d656397c47ebd945373b5dddd4fb367877ff48478b475fdda2d67d0a"
+    },
+    {
+      "id": "M-02",
+      "requirement": "R-05",
+      "test_id": "ParityTests.test_R05_missing_is_not_run",
+      "label": "[R-05]",
+      "feature": "missing green test counts as a match",
+      "operator_sha256": "7991440176b66e5c513e258a089b23de892047839c09c778cb6191289bb803de"
+    },
+    {
+      "id": "M-03",
+      "requirement": "R-06",
+      "test_id": "ParityTests.test_R06_exact_ids",
+      "label": "[R-06]",
+      "feature": "id comparison ignores case",
+      "operator_sha256": "155dadcc6c5799051c6b49ea1e6b195f3317f5030569d415e3d7b834fd08f239"
+    },
+    {
+      "id": "M-04",
+      "requirement": "R-01",
+      "test_id": "ParityTests.test_R01_testsuites_verdicts",
+      "label": "[R-01]",
+      "feature": "error gives pass",
+      "operator_sha256": "4a39899eef9ca8dc850a3fd8b9058d18aa8f07412650282034f32de98b8b2f95"
+    },
+    {
+      "id": "M-05",
+      "requirement": "R-02",
+      "test_id": "ParityTests.test_R02_bare_and_nested_suites",
+      "label": "[R-02]",
+      "feature": "nested suites are not read",
+      "operator_sha256": "5242eec9d71da7c9d5a14f292a9a73767ecaa4accf395ef9069792fdc47cd9ea"
+    },
+    {
+      "id": "M-06",
+      "requirement": "R-03",
+      "test_id": "ParityTests.test_R03_folder_files",
+      "label": "[R-03]",
+      "feature": "only first folder file is read",
+      "operator_sha256": "52eace1527a0b3dfba6c2706e68259d7937e17421e06ae07359a58cc37a1dc27"
+    },
+    {
+      "id": "M-07",
+      "requirement": "R-07",
+      "test_id": "ParityTests.test_R07_many_ids_order",
+      "label": "[R-07]",
+      "feature": "only first claim id decides",
+      "operator_sha256": "779cf7b2d3aef893990cdbd311f5792a317f3d60df81d916cab31da05e981064"
+    },
+    {
+      "id": "M-08",
+      "requirement": "R-08",
+      "test_id": "ParityTests.test_R08_duplicate_refusal",
+      "label": "[R-08]",
+      "feature": "duplicate check removed",
+      "operator_sha256": "f86bc81e5d9cca37567a8661bba36a7ea0e9feadb4240531e4bb98e15a8eeea8"
+    },
+    {
+      "id": "M-09",
+      "requirement": "R-09",
+      "test_id": "ParityTests.test_R09_xml_safety",
+      "label": "[R-09]",
+      "feature": "declaration check removed",
+      "operator_sha256": "379515fb3419cf0674a74968b6320d148b9d147bcfc0f4af40f5a105c80c32a7"
+    },
+    {
+      "id": "M-10",
+      "requirement": "R-10",
+      "test_id": "ParityTests.test_R10_unknown_child_refusal",
+      "label": "[R-10]",
+      "feature": "unknown children ignored",
+      "operator_sha256": "ce53128ee46da32bff8c5486a263be1426b3057b4c8b13e5aa78b23589df58ab"
+    },
+    {
+      "id": "M-11",
+      "requirement": "R-11",
+      "test_id": "ParityTests.test_R11_twin_map_rules",
+      "label": "[R-11]",
+      "feature": "empty green twin accepted",
+      "operator_sha256": "7974e32dca3849dd252d40af781d157a2b81b9bdcaaef7cef19a8e2e160e7715"
+    },
+    {
+      "id": "M-12",
+      "requirement": "R-12",
+      "test_id": "ParityTests.test_R12_blue_only_status",
+      "label": "[R-12]",
+      "feature": "every blue-only says stays blue",
+      "operator_sha256": "55c423919047758b0c69e94b529dc7ee8ed9dfb094dffb03fe59d533d7ecc141"
+    },
+    {
+      "id": "M-13",
+      "requirement": "R-13",
+      "test_id": "ParityTests.test_R13_parity_and_blockers",
+      "label": "[R-13]",
+      "feature": "in-scope blue-only is not a blocker",
+      "operator_sha256": "76825f3a1a9c0816baaa8b4f555841f667e2e10190ba53357402711fda1f997a"
+    },
+    {
+      "id": "M-14",
+      "requirement": "R-14",
+      "test_id": "ParityTests.test_R14_report_only_exit",
+      "label": "[R-14]",
+      "feature": "exit 1 on a mismatch",
+      "operator_sha256": "d5c39d58ce286bd1068feec37751ccaa03248b79dcd4a3d4236f1836d0bcc368"
+    },
+    {
+      "id": "M-15",
+      "requirement": "R-15",
+      "test_id": "ParityTests.test_R15_run_record",
+      "label": "[R-15]",
+      "feature": "image column shows green runner",
+      "operator_sha256": "367b55e8399f44df610b8527c20b5b3577b28eb61a17a6f863bc3bb8dce1fa78"
+    },
+    {
+      "id": "M-16",
+      "requirement": "R-16",
+      "test_id": "ParityTests.test_R16_kill_sets",
+      "label": "[R-16]",
+      "feature": "void counts as killed",
+      "operator_sha256": "277dc77dc88cedd1f3dd29de52d6844672cfe2b84ea6fc13cfa1e02ed64919cc"
+    },
+    {
+      "id": "M-17",
+      "requirement": "R-17",
+      "test_id": "ParityTests.test_R17_kill_matrix_same_run",
+      "label": "[R-17]",
+      "feature": "tree and image check removed",
+      "operator_sha256": "8b3a733af7f53790c08ff1ba3c1ca8b6e23c1b3890b5a96dc6bd50e69be5a7ab"
+    },
+    {
+      "id": "M-18",
+      "requirement": "R-18",
+      "test_id": "ParityTests.test_R18_markdown_golden",
+      "label": "[R-18]",
+      "feature": "rows keep map order",
+      "operator_sha256": "b38a4975e5aa01e00a6fe54ca5df8f54348a0ff6b625a0073b644cab2fc0e61b"
+    },
+    {
+      "id": "M-19",
+      "requirement": "R-19",
+      "test_id": "ParityTests.test_R19_json_golden_and_counts",
+      "label": "[R-19]",
+      "feature": "twin count includes expected-fail",
+      "operator_sha256": "8e06111dd1bdd6b65dd9b9223eeed67643c5efa7b1b3c75e913bd637ad08102a"
+    },
+    {
+      "id": "M-20",
+      "requirement": "R-20",
+      "test_id": "ParityTests.test_R20_no_overwrite_and_cleanup",
+      "label": "[R-20]",
+      "feature": "existing output overwritten",
+      "operator_sha256": "6f12b9181ba81045288eae02fe7c1f27cdfaac9b4f1424e938b9975beb190db4"
+    },
+    {
+      "id": "M-21",
+      "requirement": "R-21",
+      "test_id": "ParityTests.test_R21_input_names_no_paths",
+      "label": "[R-21]",
+      "feature": "input name shows full path",
+      "operator_sha256": "568c7abf23d9b4169575a69665e2afd23b11c4c7630589c382979ffaf6da44b4"
+    }
+  ]
+}

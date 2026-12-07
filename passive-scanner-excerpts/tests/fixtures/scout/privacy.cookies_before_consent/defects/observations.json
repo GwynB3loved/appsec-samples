@@ -1,0 +1,78 @@
+{
+  "captures": [
+    {
+      "capture_hmac": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "capture_seq": 1,
+      "observations": {
+        "cookie_codes": [
+          {
+            "domain_attr": "absent",
+            "httponly": false,
+            "lifetime_s": 63072000,
+            "name": "4444444444444444444444444444444444444444444444444444444444444444",
+            "name_class": "other",
+            "path_is_root": true,
+            "prefix": "none",
+            "samesite": "lax",
+            "secure": true
+          },
+          {
+            "domain_attr": "absent",
+            "httponly": false,
+            "lifetime_s": 31536000,
+            "name": "5555555555555555555555555555555555555555555555555555555555555555",
+            "name_class": "consent_like",
+            "path_is_root": true,
+            "prefix": "none",
+            "samesite": "lax",
+            "secure": true
+          }
+        ]
+      },
+      "page": {
+        "final_url": "https://shop.example.test/private-page-782",
+        "route_template": "/private-page-782",
+        "title": "PRIVATE-TITLE-782",
+        "url": "https://shop.example.test/private-page-782"
+      },
+      "page_id": "p-000000000001"
+    },
+    {
+      "capture_hmac": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "capture_seq": 2,
+      "observations": {
+        "cookie_codes": [
+          {
+            "domain_attr": "absent",
+            "httponly": false,
+            "lifetime_s": 3600,
+            "name": "6666666666666666666666666666666666666666666666666666666666666666",
+            "name_class": "other",
+            "path_is_root": true,
+            "prefix": "none",
+            "samesite": "lax",
+            "secure": true
+          },
+          {
+            "domain_attr": "absent",
+            "httponly": false,
+            "lifetime_s": 2592000,
+            "name": "7777777777777777777777777777777777777777777777777777777777777777",
+            "name_class": "session_like",
+            "path_is_root": true,
+            "prefix": "none",
+            "samesite": "lax",
+            "secure": true
+          }
+        ]
+      },
+      "page": {
+        "final_url": "https://shop.example.test/private-page-782",
+        "route_template": "/private-page-782",
+        "title": "PRIVATE-TITLE-782",
+        "url": "https://shop.example.test/private-page-782"
+      },
+      "page_id": "p-000000000002"
+    }
+  ]
+}
