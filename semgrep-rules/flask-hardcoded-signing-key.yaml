@@ -1,0 +1,38 @@
+# AI-assisted, reviewed by me, 8 Dec 2026.
+rules:
+  - id: flask-hardcoded-signing-key
+    languages: [python]
+    severity: ERROR
+    message: >-
+      The Flask secret key or the JWT signing key is a string literal in the source.
+      Anyone who reads the code (or guesses a short key) can sign a valid session or
+      token for any user. Load the key from a secret store or an environment variable,
+      and use a long random value.
+    metadata:
+      owasp: "A02:2021 - Cryptographic Failures"
+      cwe: "CWE-321: Use of Hard-coded Cryptographic Key"
+      category: security
+      subcategory: [vuln]
+      technology: [flask, pyjwt]
+      confidence: HIGH
+      likelihood: MEDIUM
+      impact: HIGH
+      references:
+        - https://owasp.org/Top10/A02_2021-Cryptographic_Failures/
+        - https://cwe.mitre.org/data/definitions/321.html
+    pattern-either:
+      - patterns:
+          - pattern: $APP.config[$NAME] = "..."
+          - metavariable-regex:
+              metavariable: $NAME
+              regex: (?i)^["'](\w*_)?(secret|signing)_key["']$
+      - patterns:
+          - pattern: $APP.config.update(..., $NAME="...", ...)
+          - metavariable-regex:
+              metavariable: $NAME
+              regex: (?i)^(\w*_)?(secret|signing)_key$
+      - pattern: $APP.secret_key = "..."
+      - pattern: jwt.encode($PAYLOAD, "...", ...)
+      - pattern: jwt.encode($PAYLOAD, ..., key="...", ...)
+      - pattern: jwt.decode($TOKEN, "...", ...)
+      - pattern: jwt.decode($TOKEN, ..., key="...", ...)

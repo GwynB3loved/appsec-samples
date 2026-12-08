@@ -1,0 +1,77 @@
+# AI-assisted, reviewed by me, 8 Dec 2026.
+rules:
+  - id: flask-object-load-without-owner-check
+    languages: [python]
+    severity: WARNING
+    message: >-
+      A request handler loads a record with an id that the client sends, and the
+      query has no owner filter. No owner check follows the load. Any signed-in user
+      can then read or change the record of another user (IDOR / BOLA). Add the owner
+      to the query, for example filter_by(id=item_id, owner_id=current_user.id), or
+      compare the owner with the caller before you use the record.
+    metadata:
+      owasp: "A01:2021 - Broken Access Control"
+      cwe: "CWE-639: Authorization Bypass Through User-Controlled Key"
+      category: security
+      subcategory: [audit]
+      technology: [flask, flask-sqlalchemy, connexion]
+      confidence: LOW
+      likelihood: HIGH
+      impact: HIGH
+      references:
+        - https://owasp.org/Top10/A01_2021-Broken_Access_Control/
+        - https://cwe.mitre.org/data/definitions/639.html
+        - https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/
+    patterns:
+      # 1. The code is in a request handler, and $ID is a parameter of that handler.
+      - pattern-either:
+          # Flask route decorators.
+          - patterns:
+              - pattern-inside: |
+                  @$APP.$ROUTE(...)
+                  def $VIEW(..., $ID, ...):
+                      ...
+              - metavariable-regex:
+                  metavariable: $ROUTE
+                  regex: ^(route|get|post|put|patch|delete)$
+          # Connexion-style handlers (bound by operationId) have no decorator.
+          # The rule treats a function that reads flask.request as a handler.
+          - pattern-inside: |
+              def $VIEW(..., $ID, ...):
+                  ...
+                  $VAR = <... flask.request ...>
+                  ...
+      # 2. The handler loads a record with that parameter.
+      - pattern-either:
+          - pattern: $MODEL.query.get($ID)
+          - pattern: $MODEL.query.get_or_404($ID)
+          - pattern: $MODEL.query.filter_by(..., $COL=$ID, ...)
+          - pattern: $MODEL.query.filter_by(..., $COL=str($ID), ...)
+          - pattern: $MODEL.query.filter_by(..., $COL=int($ID), ...)
+          - pattern: $SESSION.get($MODEL, $ID)
+      # 3. The query itself has no owner filter.
+      - pattern-not: $MODEL.query.filter_by(..., owner=$WHO, ...)
+      - pattern-not: $MODEL.query.filter_by(..., owner_id=$WHO, ...)
+      - pattern-not: $MODEL.query.filter_by(..., user=$WHO, ...)
+      - pattern-not: $MODEL.query.filter_by(..., user_id=$WHO, ...)
+      # 4. No owner check follows the load.
+      - pattern-not-inside: |
+          $OBJ = $LOAD
+          ...
+          if <... $OBJ.owner ...>:
+              ...
+      - pattern-not-inside: |
+          $OBJ = $LOAD
+          ...
+          if <... $OBJ.owner_id ...>:
+              ...
+      - pattern-not-inside: |
+          $OBJ = $LOAD
+          ...
+          if <... $OBJ.user ...>:
+              ...
+      - pattern-not-inside: |
+          $OBJ = $LOAD
+          ...
+          if <... $OBJ.user_id ...>:
+              ...

@@ -1,0 +1,195 @@
+# AI-assisted, reviewed by me, 8 Dec 2026.
+#
+# Local AppSec lab: the practice API VAmPI (deliberately vulnerable, MIT licence) and four scanners.
+#   SAST  Semgrep CE 1.187.0             profile "sast"
+#   SCA   Trivy 0.77.0                   profile "sca"
+#   SCA   OWASP Dependency-Check 13.0.0  profile "sca"
+#   DAST  ZAP 2.17.1 passive baseline    profile "dast"
+#
+# Safety controls in this file:
+#   - Every image is pinned by digest. pull_policy "never" uses only images that are already on the machine.
+#   - The lab network is "internal": it has no route out of the host. No service publishes a port.
+#   - VAmPI and its fixed twin: 512m memory, no swap, 128 processes.
+#   - Each scanner: 2g memory, no swap. Semgrep, Trivy and Dependency-Check run with no network at all.
+#     ZAP is the only scanner on the lab network, because it must reach the target.
+#   - Each scanner turns off its update checks and its telemetry with flags (and the network rules block them).
+#
+# The scripts in ./scripts set LAB_UID and LAB_GID, so that report files belong to the user who runs the lab.
+# Paths in this file are relative to this folder.
+
+name: appsec-lab
+
+x-hardening: &hardening
+  pull_policy: never
+  restart: "no"
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+
+x-target: &target
+  <<: *hardening
+  # erev0s/vampi "latest" on 7 Apr 2026, index digest. The tag moves on every push, so the digest is the pin.
+  image: erev0s/vampi@sha256:0a5a224b6e14ae7da6a6ea265178ff71286ff903aec74adee98f660bb0e4ca12
+  networks:
+    - lab
+  mem_limit: 512m
+  memswap_limit: 512m
+  pids_limit: 128
+  # No "ports:" key. VAmPI runs Flask with debug=True on 0.0.0.0, so it must never be reachable from the LAN.
+
+services:
+  vampi:
+    <<: *target
+    environment:
+      vulnerable: "1"
+
+  vampi-fixed:
+    <<: *target
+    environment:
+      # Turns off most planted flaws. The debug endpoint stays on (see the VAmPI app.py comment), and the
+      # hard-coded SECRET_KEY in config.py stays the same.
+      vulnerable: "0"
+
+  trivy:
+    <<: *hardening
+    # aquasec/trivy 0.77.0, linux/amd64 manifest digest. Pin by digest only (see the March 2026 Trivy incident).
+    image: aquasec/trivy@sha256:2549d88efbca87517ad102cbd43e741624b5ecd04cb86fa17798774f5a80844c
+    profiles:
+      - sca
+    network_mode: none
+    mem_limit: 2g
+    memswap_limit: 2g
+    user: "${LAB_UID:-1000}:${LAB_GID:-1000}"
+    volumes:
+      - ./target-src:/src:ro
+      - ${TRIVY_CACHE_DIR:-./cache/trivy}:/cache
+      - ./reports/trivy:/report
+    command:
+      - fs
+      - --cache-dir
+      - /cache
+      - --skip-db-update
+      - --skip-java-db-update
+      - --skip-check-update
+      - --offline-scan
+      - --skip-version-check
+      - --disable-telemetry
+      - --scanners
+      - vuln
+      - --format
+      - json
+      - --output
+      - /report/trivy.json
+      - /src
+
+  depcheck:
+    <<: *hardening
+    # owasp/dependency-check 13.0.0, linux/amd64 manifest digest.
+    image: owasp/dependency-check@sha256:a56d7e182706a22fdf1a5f70421fa415b9a096c9a4ba5a479cd4936e90dd8ba9
+    profiles:
+      - sca
+    network_mode: none
+    mem_limit: 2g
+    memswap_limit: 2g
+    user: "${LAB_UID:-1000}:${LAB_GID:-1000}"
+    environment:
+      # Turns off the Scarf telemetry call.
+      DO_NOT_TRACK: "true"
+    volumes:
+      - ./target-src:/src:ro
+      - ${DEPCHECK_DATA_DIR:-./cache/depcheck-data}:/usr/share/dependency-check/data
+      - ./reports/depcheck:/report
+    # The image entrypoint is dependency-check.sh. --noupdate and the --disable* flags keep the scan offline.
+    # --enableExperimental turns on the Python (pip) analyzer, which VAmPI needs.
+    command:
+      - --project
+      - vampi
+      - --scan
+      - /src
+      - --noupdate
+      - --disableOssIndex
+      - --disableCentral
+      - --disableNodeAudit
+      - --enableExperimental
+      - --format
+      - HTML
+      - --format
+      - JSON
+      - --out
+      - /report
+
+  semgrep:
+    <<: *hardening
+    # semgrep/semgrep 1.187.0, index digest. Community Edition only: --oss-only, never --pro, never a login.
+    image: semgrep/semgrep@sha256:0c8dfa7aa1ca8c50233ec9110e8cd88d139dedd603d56507493f74c6f4b3e062
+    profiles:
+      - sast
+    network_mode: none
+    mem_limit: 2g
+    memswap_limit: 2g
+    cpus: 2
+    pids_limit: 256
+    user: "${LAB_UID:-1000}:${LAB_GID:-1000}"
+    working_dir: /src
+    environment:
+      HOME: /tmp
+      SEMGREP_SEND_METRICS: "off"
+      SEMGREP_ENABLE_VERSION_CHECK: "0"
+    volumes:
+      - ./target-src:/src:ro
+      # Local rules only. Never "--config auto" and never "p/<pack>": both fetch from the Semgrep Registry.
+      - ${SEMGREP_RULES_DIR:-../semgrep-rules}:/rules:ro
+      - ./reports/semgrep:/out
+    command:
+      - semgrep
+      - scan
+      - --config
+      - /rules
+      - --metrics=off
+      - --disable-version-check
+      - --oss-only
+      - -j
+      - "2"
+      - --sarif-output=/out/semgrep.sarif
+      - --json-output=/out/semgrep.json
+      - .
+
+  zap-baseline:
+    # No cap_drop here: the image runs as its own user "zap" (uid 1000) and needs its default setup.
+    pull_policy: never
+    restart: "no"
+    security_opt:
+      - no-new-privileges:true
+    # zaproxy/zap-stable 2.17.1, index digest.
+    image: zaproxy/zap-stable@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c
+    profiles:
+      - dast
+    networks:
+      - lab
+    mem_limit: 2g
+    memswap_limit: 2g
+    volumes:
+      - ./reports/zap:/zap/wrk:rw
+    # Passive baseline only: a 1-minute spider, then the passive rules. No active attack.
+    # -I: warnings do not fail the run. -silent in -z stops update checks and the add-on install step.
+    # -notel stops telemetry. The two -config keys are a second layer. -Xmx1g keeps Java under the 2g cap.
+    # ZAP_TARGET_HOST is "vampi" or "vampi-fixed". scripts/dast.sh refuses any other value.
+    command:
+      - zap-baseline.py
+      - -t
+      - http://${ZAP_TARGET_HOST:-vampi}:5000
+      - -m
+      - "1"
+      - -I
+      - -r
+      - ${ZAP_TARGET_HOST:-vampi}-baseline.html
+      - -J
+      - ${ZAP_TARGET_HOST:-vampi}-baseline.json
+      - -z
+      - "-silent -notel -Xmx1g -config start.checkForUpdates=false -config start.checkAddonUpdates=false"
+
+networks:
+  lab:
+    # No route out of the host. Docker names it "appsec-lab_lab". scripts/lab-down.sh removes it.
+    internal: true

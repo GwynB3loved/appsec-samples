@@ -1,0 +1,333 @@
+# AI-assisted, reviewed by me, 8 Dec 2026.
+#
+# Security scan pipeline: SAST (Semgrep CE), SCA (Trivy and OWASP Dependency-Check), DAST (ZAP passive baseline).
+# Status: written 8 Dec 2026. It runs on GitHub Actions from this repository root (first push 8 Dec 2026).
+#
+# Repository layout that this file expects:
+#   .github/workflows/security-scan.yml   <- this file
+#   security-lab/                          <- the lab (docker-compose.yml, scripts, Makefile)
+#   semgrep-rules/                         <- the local Semgrep rules (the SAST sample)
+#
+# Target: the practice API VAmPI only, from its pinned image. The source for SAST and SCA comes out of the same image.
+# Each tool image is pinned by digest, the same digests as security-lab/docker-compose.yml.
+# Scans run with "docker run --network none". Only the data downloads (Trivy DB, Dependency-Check data) and the
+# image pulls use the network.
+
+name: security-scan
+
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches:
+      - main
+
+# Least privilege: read-only by default. Each job adds only what it needs.
+permissions:
+  contents: read
+
+concurrency:
+  group: security-scan-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  VAMPI_IMAGE: erev0s/vampi@sha256:0a5a224b6e14ae7da6a6ea265178ff71286ff903aec74adee98f660bb0e4ca12
+  SEMGREP_IMAGE: semgrep/semgrep@sha256:0c8dfa7aa1ca8c50233ec9110e8cd88d139dedd603d56507493f74c6f4b3e062 # 1.187.0
+  TRIVY_IMAGE: aquasec/trivy@sha256:2549d88efbca87517ad102cbd43e741624b5ecd04cb86fa17798774f5a80844c # 0.77.0 amd64
+  DEPCHECK_IMAGE: owasp/dependency-check@sha256:a56d7e182706a22fdf1a5f70421fa415b9a096c9a4ba5a479cd4936e90dd8ba9 # 13.0.0 amd64
+  ZAP_IMAGE: zaproxy/zap-stable@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c # 2.17.1
+  RULES_DIR: semgrep-rules
+
+# Action pins: each action is pinned to a full commit SHA. Each SHA was checked with git ls-remote on 8 Dec 2026.
+
+jobs:
+  sast:
+    name: SAST (Semgrep CE, local rules)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      security-events: write # upload SARIF to code scanning
+      actions: read # upload-sarif needs it in a private repository
+    steps:
+      - name: Check out
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Pull the pinned images
+        run: |
+          docker pull "$SEMGREP_IMAGE"
+          docker pull "$VAMPI_IMAGE"
+
+      - name: Copy the VAmPI source out of the pinned image
+        run: |
+          cid="$(docker create --network none "$VAMPI_IMAGE")"
+          docker cp "$cid:/vampi" target-src
+          docker rm "$cid"
+          find target-src -type f | sort
+
+      - name: Test the local rules (semgrep --test, no network)
+        run: |
+          docker run --rm --network none --memory 2g --memory-swap 2g --user "$(id -u):$(id -g)" \
+            -e HOME=/tmp -e SEMGREP_SEND_METRICS=off -e SEMGREP_ENABLE_VERSION_CHECK=0 \
+            -v "$PWD/$RULES_DIR:/rules:ro" \
+            "$SEMGREP_IMAGE" semgrep --test --metrics=off --disable-version-check /rules
+
+      - name: Semgrep scan (local rules only, no network)
+        run: |
+          mkdir -p reports/semgrep
+          docker run --rm --network none --memory 2g --memory-swap 2g --cpus 2 --pids-limit 256 \
+            --user "$(id -u):$(id -g)" -w /src \
+            -e HOME=/tmp -e SEMGREP_SEND_METRICS=off -e SEMGREP_ENABLE_VERSION_CHECK=0 \
+            -v "$PWD/target-src:/src:ro" -v "$PWD/$RULES_DIR:/rules:ro" -v "$PWD/reports/semgrep:/out" \
+            "$SEMGREP_IMAGE" semgrep scan --config /rules --metrics=off --disable-version-check --oss-only -j 2 \
+            --sarif-output=/out/semgrep.sarif --json-output=/out/semgrep.json .
+
+      # The VAmPI source is not in this repository, so code scanning can show these alerts without a source preview.
+      - name: Upload the Semgrep SARIF to code scanning
+        if: ${{ always() && hashFiles('reports/semgrep/semgrep.sarif') != '' }}
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          sarif_file: reports/semgrep/semgrep.sarif
+          category: semgrep
+
+      - name: Keep the Semgrep reports
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: semgrep-reports
+          path: reports/semgrep/
+          retention-days: 14
+          if-no-files-found: warn
+
+  sca-trivy:
+    name: SCA (Trivy fs, gate on HIGH and CRITICAL)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      security-events: write # upload SARIF to code scanning
+      actions: read # upload-sarif needs it in a private repository
+    steps:
+      - name: Check out
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Pull the pinned images
+        run: |
+          docker pull "$TRIVY_IMAGE"
+          docker pull "$VAMPI_IMAGE"
+
+      - name: Copy the VAmPI source out of the pinned image
+        run: |
+          cid="$(docker create --network none "$VAMPI_IMAGE")"
+          docker cp "$cid:/vampi" target-src
+          docker rm "$cid"
+
+      # The only Trivy step with network. It uses the official GHCR repository, not the default mirror.
+      - name: Download the Trivy vulnerability database
+        run: |
+          mkdir -p .cache/trivy
+          docker run --rm --memory 2g --memory-swap 2g --user "$(id -u):$(id -g)" \
+            -v "$PWD/.cache/trivy:/cache" \
+            "$TRIVY_IMAGE" image --download-db-only --cache-dir /cache \
+            --db-repository ghcr.io/aquasecurity/trivy-db:2 --skip-version-check --disable-telemetry
+          cat .cache/trivy/db/metadata.json
+
+      - name: Trivy fs scan (vulnerabilities only, no network), SARIF and JSON
+        run: |
+          mkdir -p reports/trivy
+          for fmt in sarif json; do
+            docker run --rm --network none --memory 2g --memory-swap 2g --user "$(id -u):$(id -g)" \
+              -v "$PWD/.cache/trivy:/cache" -v "$PWD/target-src:/src:ro" -v "$PWD/reports/trivy:/report" \
+              "$TRIVY_IMAGE" fs --cache-dir /cache --skip-db-update --skip-java-db-update --skip-check-update \
+              --offline-scan --skip-version-check --disable-telemetry --scanners vuln \
+              --format "$fmt" --output "/report/trivy.$fmt" /src
+          done
+
+      - name: Upload the Trivy SARIF to code scanning
+        if: ${{ always() && hashFiles('reports/trivy/trivy.sarif') != '' }}
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          sarif_file: reports/trivy/trivy.sarif
+          category: trivy
+
+      - name: Keep the Trivy reports
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: trivy-reports
+          path: reports/trivy/
+          retention-days: 14
+          if-no-files-found: warn
+
+      # The gate, shown both ways. VAmPI is vulnerable on purpose, so its source must trip the gate.
+      # The fixed manifest (the same upgrades as the 8 Dec local re-test) must pass it.
+      - name: Gate check 1 - the vulnerable source must trip the gate
+        run: |
+          high="$(jq '[.Results[]?.Vulnerabilities[]? | select(.Severity == "HIGH" or .Severity == "CRITICAL")] | length' \
+            reports/trivy/trivy.json)"
+          echo "HIGH or CRITICAL findings on the vulnerable source: $high"
+          jq -r '.Results[]?.Vulnerabilities[]? | select(.Severity == "HIGH" or .Severity == "CRITICAL")
+            | "\(.Severity) \(.PkgName) \(.InstalledVersion) \(.VulnerabilityID) fixed in: \(.FixedVersion // "none")"' \
+            reports/trivy/trivy.json
+          if [ "$high" -eq 0 ]; then
+            echo "::error::The gate did not trip on a source that is vulnerable on purpose."
+            exit 1
+          fi
+          echo "The gate trips as expected."
+
+      - name: Make the fixed manifest (PyJWT 2.15.0, flask 3.1.3)
+        run: |
+          cp -r target-src target-src-fixed
+          sed -i -e 's/^PyJWT==.*/PyJWT==2.15.0/' -e 's/^flask==.*/flask==3.1.3/' target-src-fixed/requirements.txt
+          diff target-src/requirements.txt target-src-fixed/requirements.txt || true
+
+      - name: Gate check 2 - the fixed manifest must pass the gate
+        run: |
+          docker run --rm --network none --memory 2g --memory-swap 2g --user "$(id -u):$(id -g)" \
+            -v "$PWD/.cache/trivy:/cache" -v "$PWD/target-src-fixed:/src:ro" -v "$PWD/reports/trivy:/report" \
+            "$TRIVY_IMAGE" fs --cache-dir /cache --skip-db-update --skip-java-db-update --skip-check-update \
+            --offline-scan --skip-version-check --disable-telemetry --scanners vuln \
+            --format json --output /report/trivy-fixed.json /src
+          high="$(jq '[.Results[]?.Vulnerabilities[]? | select(.Severity == "HIGH" or .Severity == "CRITICAL")] | length' \
+            reports/trivy/trivy-fixed.json)"
+          echo "HIGH or CRITICAL findings on the fixed manifest: $high"
+          if [ "$high" -gt 0 ]; then
+            echo "::error::Trivy found $high HIGH or CRITICAL vulnerabilities in the fixed manifest."
+            exit 1
+          fi
+          echo "The fixed manifest passes the gate. This is a manifest scan. It does not install or start the app."
+
+  sca-depcheck:
+    name: SCA (OWASP Dependency-Check, cached data)
+    runs-on: ubuntu-24.04
+    # The first data load without an NVD API key can take hours. Later runs restore the cache.
+    timeout-minutes: 300
+    permissions:
+      contents: read
+    steps:
+      - name: Check out
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Pull the pinned images
+        run: |
+          docker pull "$DEPCHECK_IMAGE"
+          docker pull "$VAMPI_IMAGE"
+
+      - name: Copy the VAmPI source out of the pinned image
+        run: |
+          cid="$(docker create --network none "$VAMPI_IMAGE")"
+          docker cp "$cid:/vampi" target-src
+          docker rm "$cid"
+
+      - name: Cache key for this ISO week
+        id: week
+        run: echo "key=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore and save the Dependency-Check data
+        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: .cache/depcheck-data
+          key: depcheck-13.0.0-${{ steps.week.outputs.key }}
+          restore-keys: |
+            depcheck-13.0.0-
+
+      # The only Dependency-Check step with network. No-key route: the NVD 2.0 JSON feeds.
+      # The 4 GB cap is for this update step only (the local first load used 4 GB too).
+      - name: Update the Dependency-Check data
+        run: |
+          mkdir -p .cache/depcheck-data
+          docker run --rm --memory 4g --memory-swap 4g --user "$(id -u):$(id -g)" -e DO_NOT_TRACK=true \
+            -v "$PWD/.cache/depcheck-data:/usr/share/dependency-check/data" \
+            "$DEPCHECK_IMAGE" --updateonly \
+            --nvdDatafeed 'https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-{0}.json.gz'
+
+      - name: Dependency-Check scan (no update, no network)
+        run: |
+          mkdir -p reports/depcheck
+          docker run --rm --network none --memory 2g --memory-swap 2g --user "$(id -u):$(id -g)" -e DO_NOT_TRACK=true \
+            -v "$PWD/.cache/depcheck-data:/usr/share/dependency-check/data" \
+            -v "$PWD/target-src:/src:ro" -v "$PWD/reports/depcheck:/report" \
+            "$DEPCHECK_IMAGE" --project vampi --scan /src --noupdate --disableOssIndex --disableCentral \
+            --disableNodeAudit --enableExperimental --format HTML --format JSON --out /report
+
+      - name: Keep the Dependency-Check reports
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: dependency-check-reports
+          path: reports/depcheck/
+          retention-days: 14
+          if-no-files-found: warn
+
+  dast:
+    name: DAST (ZAP passive baseline of VAmPI)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    # No checkout and no token scope: this job needs nothing from the repository.
+    permissions: {}
+    services:
+      # VAmPI as a service container. No "ports:" key, so the runner publishes no port.
+      # Note: the runner's service network is not "internal". The ZAP flags stop its calls home.
+      vampi:
+        image: erev0s/vampi@sha256:0a5a224b6e14ae7da6a6ea265178ff71286ff903aec74adee98f660bb0e4ca12
+        env:
+          vulnerable: "1"
+        options: --memory 512m --memory-swap 512m --pids-limit 128
+    steps:
+      - name: Pull the pinned ZAP image
+        run: docker pull "$ZAP_IMAGE"
+
+      # The "job" context is not available in job-level env, so these steps set it in step-level env.
+      - name: Wait for VAmPI, then fill the sample data
+        env:
+          VAMPI_CID: ${{ job.services.vampi.id }}
+        run: |
+          for _ in $(seq 1 30); do
+            if docker exec "$VAMPI_CID" python -c \
+              'import urllib.request as u; print(u.urlopen("http://127.0.0.1:5000/createdb", timeout=5).read().decode())'; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "::error::VAmPI did not answer on port 5000."
+          docker logs "$VAMPI_CID" | tail -n 30
+          exit 1
+
+      # Passive baseline only. The job fails only when ZAP itself fails (exit code 3 or more).
+      - name: ZAP baseline (passive)
+        env:
+          LAB_NET: ${{ job.services.vampi.network }}
+        run: |
+          mkdir -p reports/zap
+          chmod 0777 reports/zap # ZAP runs as uid 1000, the runner user does not
+          set +e
+          docker run --rm --network "$LAB_NET" --memory 2g --memory-swap 2g \
+            -v "$PWD/reports/zap:/zap/wrk:rw" \
+            "$ZAP_IMAGE" zap-baseline.py -t http://vampi:5000 -m 1 -I \
+            -r vampi-baseline.html -J vampi-baseline.json \
+            -z "-silent -notel -Xmx1g -config start.checkForUpdates=false -config start.checkAddonUpdates=false"
+          rc=$?
+          set -e
+          echo "zap exit code $rc (0: no FAIL alerts, 1: FAIL alerts, 2: WARN alerts, 3: error)"
+          if [ "$rc" -ge 3 ]; then
+            exit "$rc"
+          fi
+
+      - name: Keep the ZAP reports
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: zap-reports
+          path: reports/zap/
+          retention-days: 14
+          if-no-files-found: warn

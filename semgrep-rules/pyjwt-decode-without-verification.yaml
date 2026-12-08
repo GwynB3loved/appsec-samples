@@ -1,0 +1,30 @@
+# AI-assisted, reviewed by me, 8 Dec 2026.
+rules:
+  - id: pyjwt-decode-without-verification
+    languages: [python]
+    severity: ERROR
+    message: >-
+      jwt.decode() runs with signature checks turned off, or it accepts the "none"
+      algorithm. A client can then change the claims (for example "sub" or "admin")
+      and the server accepts the token. Keep verify_signature on and give a fixed
+      list of strong algorithms, for example algorithms=["HS256"].
+    metadata:
+      owasp: "A02:2021 - Cryptographic Failures"
+      cwe: "CWE-347: Improper Verification of Cryptographic Signature"
+      category: security
+      subcategory: [vuln]
+      technology: [pyjwt]
+      confidence: HIGH
+      likelihood: MEDIUM
+      impact: HIGH
+      references:
+        - https://owasp.org/Top10/A02_2021-Cryptographic_Failures/
+        - https://cwe.mitre.org/data/definitions/347.html
+    pattern-either:
+      - pattern: 'jwt.decode(..., options={..., "verify_signature": False, ...}, ...)'
+      - pattern: jwt.decode(..., verify=False, ...)
+      - patterns:
+          - pattern: jwt.decode(..., algorithms=[..., $ALG, ...], ...)
+          - metavariable-regex:
+              metavariable: $ALG
+              regex: (?i)^["']none["']$

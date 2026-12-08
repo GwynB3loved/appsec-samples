@@ -13,6 +13,9 @@ All test data and fixtures in this repository are fictional: made-up users, reco
 | [`access-control-tests/`](access-control-tests/) | Five broken-access-control checks, written in ScalaTest and in REST Assured with JUnit 5, against a small fictional API; one finding-and-retest record | Run: Java 21 and Maven 3.9 |
 | [`passive-scanner-excerpts/`](passive-scanner-excerpts/) | The verdict logic of five passive web-security checks, with fictional input fixtures | Read: excerpts, not runnable |
 | [`scala-green-line/`](scala-green-line/) | A parity report for existing (blue) and new Scala (green) test results, and a safe Scala string-literal writer with a generated ScalaTest suite | Run: Python 3, standard library only |
+| [`security-lab/`](security-lab/) | A Docker Compose security lab: a practice API and its fixed twin on an internal network, Semgrep (SAST), Trivy and OWASP Dependency-Check (SCA), the ZAP passive baseline (DAST), a Makefile, and a GitHub Actions workflow ([`.github/workflows/security-scan.yml`](.github/workflows/security-scan.yml)) with SARIF uploads and a two-way gate | Run: `make up`, `make sca`, `make sast`, `make dast`, `make down` (see its README) |
+| [`semgrep-rules/`](semgrep-rules/) | Six custom Semgrep rules for Python Flask APIs, each mapped to an OWASP Top 10 item and a CWE, with fictional test files | Run: `semgrep scan --test` (see its README); 6/6 tests pass |
+| [`findings/`](findings/) | My first hands-on labs (8 Dec 2026) on VAmPI, a public practice API with planted flaws: counts per tool, triage to OWASP and CWE, two SCA tools compared, a fix and re-scan (15 known flaws to 0), and my custom rules (5 findings against 1 from the standard rules) | Read |
 | [`portfolio/`](portfolio/) | Seven short PDF documents on the vulnerability lifecycle, and an offline home page | View: open in a browser |
 
 Each folder has its own README with the full detail.

@@ -1,0 +1,38 @@
+# AI-assisted, reviewed by me, 8 Dec 2026.
+rules:
+  - id: python-sqli-formatted-query
+    mode: taint
+    languages: [python]
+    severity: ERROR
+    message: >-
+      The code builds SQL text with string formatting (f-string, %, .format() or +)
+      and then runs it. If a value in the text comes from a request, an attacker can
+      change the query (SQL injection). Use bound parameters, for example
+      text("... WHERE name = :name") with {"name": value}, or the ORM filter_by().
+    metadata:
+      owasp: "A03:2021 - Injection"
+      cwe: "CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')"
+      category: security
+      subcategory: [vuln]
+      technology: [flask, sqlalchemy, sqlite3]
+      confidence: MEDIUM
+      likelihood: HIGH
+      impact: HIGH
+      references:
+        - https://owasp.org/Top10/A03_2021-Injection/
+        - https://cwe.mitre.org/data/definitions/89.html
+    pattern-sources:
+      - pattern: f"..."
+      - pattern: '"..." % $ARGS'
+      - pattern: '"...".format(...)'
+      - pattern: '"..." + $RIGHT'
+      - pattern: '$LEFT + "..."'
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: $CONN.execute($SQL, ...)
+              - pattern: $CONN.executemany($SQL, ...)
+              - pattern: $CONN.executescript($SQL)
+              - pattern: sqlalchemy.text($SQL, ...)
+              - pattern: sqlalchemy.sql.text($SQL, ...)
+          - focus-metavariable: $SQL
