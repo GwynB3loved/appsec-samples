@@ -61,5 +61,6 @@ Semgrep errors: 0. Missed `# ruleid:` lines: 0. Result: **PASS**.
 
 ## Not tested
 
-- A scan of VAmPI. The owner runs it in the lab (`../security-lab`, `make sast`).
+The VAmPI scan with these rules ran on 8 Dec 2026. Its result is in [`../findings/README.md`](../findings/README.md).
+
 - The rules on other real code. The false-positive rate on real code is not known.

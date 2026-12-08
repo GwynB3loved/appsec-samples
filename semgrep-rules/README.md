@@ -3,7 +3,8 @@ AI-assisted, reviewed by me, 8 Dec 2026.
 # Semgrep rules: six custom SAST rules for Python and Flask
 
 **Status:** Written 8 Dec 2026. The rule tests pass on the fictional test files (see `TEST-RESULT.md`). The rules
-have not scanned VAmPI yet. The owner runs that scan in the lab (`../security-lab`, `make sast`).
+scanned VAmPI on 8 Dec 2026 (about 15:32Z, no network): 5 findings, where the upstream Python rules found 1. See
+[`../findings/README.md`](../findings/README.md).
 
 ## What this folder holds
 
